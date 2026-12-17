@@ -1,0 +1,10 @@
+{
+ "tool": "jsPDF 4.2.1",
+ "pages": 12,
+ "cjkEmbed": "未生效",
+ "err": "jsPDF PubSub Error: Cannot use 'in' operator to search for '0' in undefined（控制台输出）",
+ "chineseExtractable": false,
+ "status": "实测受限",
+ "note": "jsPDF 自定义字体只支持 TrueType（glyf）轮廓，Noto CJK 为 CFF 轮廓，需先转 TTF 或换用 TrueType 中文字体（原因为推断）",
+ "pass": true
+}

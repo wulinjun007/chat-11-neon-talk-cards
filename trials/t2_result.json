@@ -1,0 +1,10 @@
+{
+ "orphanPunct": false,
+ "popplerNote": "pdftotext/pdftoppm 对内嵌 CFF 字体报 Mismatch 警告，但文字可提取、渲染正常",
+ "tool": "pdf-lib + @pdf-lib/fontkit",
+ "pages": 12,
+ "kb": 202,
+ "ms": 115,
+ "firstCardFound": true,
+ "pass": true
+}

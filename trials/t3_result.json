@@ -1,0 +1,11 @@
+{
+ "tool": "cards.py",
+ "rc": 0,
+ "stderr": "__main__.py:55: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import parse_version\n",
+ "cardsInHtml": 100,
+ "pages": 12,
+ "hasChinese": true,
+ "status": "实测受限",
+ "note": "仓库 2020 年已归档；新版 Python 需 pip install 'setuptools<81' 才能运行（缺 pkg_resources）",
+ "pass": true
+}
