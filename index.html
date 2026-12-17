@@ -2,1664 +2,694 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>今晚聊什么 · 原创话题卡抽卡台</title>
-<meta name="description" content="100 张原创社交话题卡：按人数、时长、深度生成一局卡单和主持稿，可计时、可跳过、可打印。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今晚聊什么 — 100 张原创社交话题卡</title>
+<meta name="description" content="一副卡，让冷场的前十分钟过去。100 张原创社交话题卡：五类各 20 张，按人数、时长、深度排好一局卡单和主持稿，可计时、可跳过、可打印。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="今晚聊什么 — 100 张原创社交话题卡">
+<meta property="og:description" content="告诉它几个人、聊多久、能聊多深，它排好一局卡单，再给你一份照着念的主持稿。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Crect x='12' y='12' width='18' height='18' rx='5' fill='%232997ff'/%3E%3Crect x='34' y='12' width='18' height='18' rx='5' fill='%23ff9f0a'/%3E%3Crect x='12' y='34' width='18' height='18' rx='5' fill='%2330d158'/%3E%3Crect x='34' y='34' width='18' height='18' rx='5' fill='%23ff375f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="logo" href="#top" aria-label="回到顶部"><span class="neon n-coral">今晚</span><span class="neon n-mint">聊什么</span></a>
-    <nav><a href="#tool">抽卡台</a><a href="#repos">仓库</a><a href="#report">报告</a><a href="#verify">验证</a></nav>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- 图标：24px 细线，SF Symbols 风格 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="ico-ice" viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4L4 16.6M9.4 4.6L12 7.2l2.6-2.6M9.4 19.4L12 16.8l2.6 2.6"/></symbol>
+  <symbol id="ico-old" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.2v4.2h4.2M12 7.4V12l3 1.9"/></symbol>
+  <symbol id="ico-hobby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></symbol>
+  <symbol id="ico-create" viewBox="0 0 24 24"><path d="M4 20l3.3-8.4L16.6 2.4l5 5L12.4 16.7 4 20zM14.4 4.6l5 5M7.3 11.6l5.1 5.1"/><circle cx="10.4" cy="13.6" r="1.1"/></symbol>
+  <symbol id="ico-team" viewBox="0 0 24 24"><circle cx="8.4" cy="8.6" r="2.7"/><path d="M3.4 19.2c.5-3.3 2.4-5.1 5-5.1s4.5 1.8 5 5.1"/><circle cx="16.2" cy="9.2" r="2.2"/><path d="M14.6 14.4c2.7-.6 5.2 1 5.9 4.2"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.2 5.8l6.2 6.2-6.2 6.2"/></symbol>
+  <symbol id="ico-print" viewBox="0 0 24 24"><path d="M7 8.5V3.8h10v4.7M7 16.8H4.6a1.6 1.6 0 0 1-1.6-1.6v-5a1.6 1.6 0 0 1 1.6-1.6h14.8a1.6 1.6 0 0 1 1.6 1.6v5a1.6 1.6 0 0 1-1.6 1.6H17M7 13.4h10v6.8H7z"/></symbol>
+  <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><path d="M4.5 12.6l5 5L19.6 6.8"/></symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="今晚聊什么，回到顶部">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">今晚聊什么</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#overview">一眼看懂</a>
+      <a href="#tool">抽卡台</a>
+      <a href="#cards">100 张卡</a>
+      <a href="#print">打印</a>
+      <a href="#references">参照</a>
+      <a href="#archive">档案</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#tool">开一局</a>
   </div>
 </header>
-<main id="top">
-<section class="hero wrap">
-  <div class="hero-text">
-    <p class="kicker">资产 44 · 原创社交话题卡</p>
-    <h1><span class="neon n-lemon">一副卡</span>，让冷场的前十分钟过去</h1>
-    <p class="lede">100 张原创卡，五类各 20 张。告诉它几个人、聊多久、能聊多深，它排好一局卡单：先轻后深，再轻轻收尾。任何一张都能跳过，不用解释。</p>
-    <p class="stats"><b>100</b> 张卡 · <b>5</b> 类 · <b>4</b> 档人数 · 打印 <b>12</b> 页 A4</p>
-    <a class="btn btn-coral" href="#tool">开一局</a>
+
+<main id="main">
+<!-- 01 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-copy" data-reveal>
+    <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>100 张原创话题卡 · 五类各 20 张</p>
+    <h1>今晚，<span class="h1-nowrap">聊点什么<span class="accent">。</span></span></h1>
+    <p class="hero-lede">一副卡，让冷场的前十分钟过去。告诉它几个人、聊多久、能聊多深，它排好一局卡单，再给你一份照着念的主持稿。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#tool">开一局 <svg class="ico" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+      <a class="btn btn-quiet btn-lg" href="#cards">先看看 100 张卡</a>
+    </div>
+    <ul class="hero-facts" aria-label="核心数字">
+      <li><b>100</b><span>张原创卡</span></li>
+      <li><b>5 × 20</b><span>五类各 20 张</span></li>
+      <li><b>1–3</b><span>级深度</span></li>
+      <li><b>12</b><span>页 A4</span></li>
+    </ul>
   </div>
-  <figure class="hero-img">
-    <img src="media/hero-ai.svg" alt="小酒馆木桌上摊开的话题卡和霓虹灯" width="640" height="480">
-    <figcaption><span class="ai-tag">AI 生成</span> 示意图，不是实拍</figcaption>
-  </figure>
-</section>
 
-<section id="tool" class="tool wrap" aria-label="话题卡抽卡台">
-  <h2 class="sec"><span class="neon n-mint">抽卡台</span></h2>
-  <div class="tool-grid">
-    <form id="setup" class="panel" onsubmit="return false">
-      <fieldset>
-        <legend>聊什么（可多选）</legend>
-        <div id="cats" class="chips"></div>
-      </fieldset>
-      <label class="row">几个人 <input id="people" type="number" min="2" max="60" value="6" inputmode="numeric"> <span id="sizeZh" class="muted"></span></label>
-      <label class="row">一共多少分钟 <input id="minutes" type="range" min="20" max="120" step="5" value="45"> <output id="minOut">45</output></label>
-      <fieldset>
-        <legend>最深聊到</legend>
-        <div class="seg" id="depth">
-          <label><input type="radio" name="d" value="1"> 轻</label>
-          <label><input type="radio" name="d" value="2" checked> 中</label>
-          <label><input type="radio" name="d" value="3"> 深</label>
-        </div>
-        <p id="deepWarn" class="warn" hidden>打开“深”之前，先问大家一句：今天可以聊得深一点吗？</p>
-      </fieldset>
-      <div class="row-btn">
-        <button id="reshuffle" type="button" class="btn btn-ghost">换一批</button>
-        <button id="printSession" type="button" class="btn btn-ghost">打印本局</button>
-        <button id="printAll" type="button" class="btn btn-ghost">打印全部 100 张</button>
+  <div class="wrap">
+    <div class="hero-stage" role="group" aria-label="产品一瞥：一张真实话题卡、100 张卡与五类图例、计时环，以及一局 45 分钟的节奏条。示例卡：别人第一次见你，最常误会你什么？" data-reveal>
+      <div class="stage-top">
+        <span class="stage-title">现场预览</span>
+        <span class="stage-meta">6 人 · 45 分钟 · 破冰 + 兴趣</span>
+        <span class="stage-tag">轻 → 中 → 轻</span>
       </div>
-      <p id="err" class="warn" role="alert" hidden></p>
-    </form>
+      <div class="stage-grid">
+        <article class="tile tile-hero-card">
+          <div class="tile-row">
+            <span class="cat-pill" style="--c:var(--c-ice)"><svg class="ico" aria-hidden="true"><use href="#ico-ice"/></svg>陌生人破冰</span>
+            <span class="depth-ind" aria-label="深度：中"><i class="on"></i><i class="on"></i><i></i><em>中</em></span>
+          </div>
+          <p class="tile-q">别人第一次见你，最常误会你什么？</p>
+          <p class="tile-h">说说真实的你是什么样。</p>
+          <div class="tile-foot">
+            <span class="card-no">#013</span>
+            <span class="tile-time"><svg class="ico" aria-hidden="true"><use href="#ico-clock"/></svg>建议 4 分钟</span>
+          </div>
+        </article>
 
-    <div class="stage">
-      <div id="summary" class="summary" aria-live="polite"></div>
-      <article id="now" class="now-card" aria-live="polite">
-        <p class="now-meta"><span id="nowNo"></span><span id="nowCat"></span><span id="nowDepth"></span></p>
-        <h3 id="nowT"></h3>
-        <p id="nowH" class="now-h"></p>
-        <div class="timer"><span id="clock">0:00</span><span class="muted"> / 建议 <span id="limit"></span> 分钟</span></div>
-        <div class="tbar"><i id="tfill"></i></div>
-        <div class="row-btn">
-          <button id="prev" type="button" class="btn btn-ghost" aria-label="上一张">上一张</button>
-          <button id="play" type="button" class="btn btn-mint">开始计时</button>
-          <button id="next" type="button" class="btn btn-lemon">下一张</button>
-          <button id="skip" type="button" class="btn btn-coral">跳过这张</button>
+        <div class="tile tile-stat">
+          <div class="stat-num">100</div>
+          <div class="stat-label">张原创社交话题卡</div>
+          <ul class="cat-legend">
+            <li><i style="--c:var(--c-ice)"></i>陌生人破冰</li>
+            <li><i style="--c:var(--c-old)"></i>老朋友回忆</li>
+            <li><i style="--c:var(--c-hobby)"></i>兴趣探索</li>
+            <li><i style="--c:var(--c-create)"></i>共同创作</li>
+            <li><i style="--c:var(--c-team)"></i>团队合作</li>
+          </ul>
         </div>
-        <p id="toast" class="toast" role="status"></p>
-      </article>
-      <ol id="deck" class="deck" aria-label="本局卡单"></ol>
+
+        <div class="tile tile-timer">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fg" cx="60" cy="60" r="50"/>
+            </svg>
+            <div class="ring-copy"><b>3:00</b><span>建议 3 分钟</span></div>
+          </div>
+          <div class="timer-states">
+            <span class="ts ts-ok"><i></i>聊着</span>
+            <span class="ts ts-warn"><i></i>到点变黄</span>
+            <span class="ts ts-late"><i></i>超 1 分红</span>
+          </div>
+          <p class="tile-note">时间到了不打断，等正在说的人说完这句。</p>
+        </div>
+
+        <div class="tile tile-plan">
+          <div class="plan-head">
+            <span class="plan-title">一局 45 分钟</span>
+            <span class="plan-sub">7 张卡 · 约 44.5 分钟</span>
+          </div>
+          <div class="plan-bar" aria-hidden="true">
+            <i class="seg-open" style="flex:5"></i>
+            <i class="seg-d1" style="flex:13.5"></i>
+            <i class="seg-d2" style="flex:16.5"></i>
+            <i class="seg-d1" style="flex:4.5"></i>
+            <i class="seg-close" style="flex:5"></i>
+          </div>
+          <ul class="plan-legend">
+            <li><i class="lg-open"></i>开场 5′</li>
+            <li><i class="lg-d1"></i>轻 4 张 · 13.5′</li>
+            <li><i class="lg-d2"></i>中 3 张 · 16.5′</li>
+            <li><i class="lg-close"></i>收尾 5′</li>
+          </ul>
+          <p class="tile-note">先轻后深，最后回到轻。另有 33 张备用卡，跳过时自动补上。</p>
+        </div>
+      </div>
     </div>
   </div>
-
-  <details class="panel host" open>
-    <summary>主持稿（照着念就行）</summary>
-    <ol id="host"></ol>
-  </details>
-
-  <details class="panel browse">
-    <summary>翻看全部 100 张</summary>
-    <div class="browse-filter"><input id="find" type="search" placeholder="搜话题或引导，例如：第一次、电影"> <span id="findN" class="muted"></span></div>
-    <ul id="all" class="all"></ul>
-  </details>
 </section>
 
-<section class="wrap sketch">
-  <figure>
-    <img src="media/sketch-ai.svg" alt="一叠叠分好类的话题卡和沙漏" width="640" height="480" loading="lazy">
-    <figcaption><span class="ai-tag">AI 生成</span> 示意图：分类卡堆与计时沙漏</figcaption>
-  </figure>
-  <div>
-    <h2 class="sec"><span class="neon n-lemon">跳过</span>为什么不用解释</h2>
-    <p>被迫回答的人，后面每张卡都会答得更保守。所以这里的规则是：说“跳过”就够了。抽卡台会从同一类里找一张不更深的卡补上，主持不追问。</p>
-    <p>时间到了也不打断：计时条变色，等正在说话的人说完这句再翻卡。</p>
+<!-- 02 一眼看懂 -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <h2>一眼看懂这副卡</h2>
+      <p>六个设计决定，决定了它和一份普通破冰问题清单的区别。</p>
+    </header>
+
+    <div class="bento">
+      <article class="b tile b-7" data-reveal>
+        <div class="b-top">
+          <h3>五类话题，各 20 张</h3>
+          <span class="b-meta">每一格是一张卡 · 深浅一眼可见</span>
+        </div>
+        <ul class="cat-rows">
+          <li style="--c:var(--c-ice)">
+            <span class="cr-name"><svg class="ico" aria-hidden="true"><use href="#ico-ice"/></svg>陌生人破冰</span>
+            <span class="cr-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></span>
+            <span class="cr-count">20</span>
+          </li>
+          <li style="--c:var(--c-old)">
+            <span class="cr-name"><svg class="ico" aria-hidden="true"><use href="#ico-old"/></svg>老朋友回忆</span>
+            <span class="cr-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span>
+            <span class="cr-count">20</span>
+          </li>
+          <li style="--c:var(--c-hobby)">
+            <span class="cr-name"><svg class="ico" aria-hidden="true"><use href="#ico-hobby"/></svg>兴趣探索</span>
+            <span class="cr-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></span>
+            <span class="cr-count">20</span>
+          </li>
+          <li style="--c:var(--c-create)">
+            <span class="cr-name"><svg class="ico" aria-hidden="true"><use href="#ico-create"/></svg>共同创作</span>
+            <span class="cr-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="d"></i></span>
+            <span class="cr-count">20</span>
+          </li>
+          <li style="--c:var(--c-team)">
+            <span class="cr-name"><svg class="ico" aria-hidden="true"><use href="#ico-team"/></svg>团队合作</span>
+            <span class="cr-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="d"></i><i class="d"></i><i class="d"></i></span>
+            <span class="cr-count">20</span>
+          </li>
+        </ul>
+        <p class="b-legend"><span><i class="cl"></i>轻</span><span><i class="cm"></i>中</span><span><i class="cd"></i>深</span><span class="b-total">合计 100 张：轻 46 · 中 42 · 深 12</span></p>
+      </article>
+
+      <article class="b tile b-5" data-reveal style="--stagger:1">
+        <div class="b-top">
+          <h3>三级深度</h3>
+          <span class="b-meta">深卡默认关闭</span>
+        </div>
+        <ul class="depth-rows">
+          <li><span class="depth-ind" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>轻 · 热身</b><p>“今天来这儿之前，你在做什么？”</p></li>
+          <li><span class="depth-ind" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>中 · 打开</b><p>“别人第一次见你，最常误会你什么？”</p></li>
+          <li><span class="depth-ind" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>深 · 走心</b><p>“有没有哪次分开或失联，现在想想有点可惜？”</p></li>
+        </ul>
+        <p class="b-note">打开“深”之前，主持要先问一句：今天可以聊得深一点吗？</p>
+      </article>
+
+      <article class="b tile b-6" data-reveal>
+        <div class="b-top">
+          <h3>一局怎么排</h3>
+          <span class="b-meta">先轻后深，再轻轻收尾</span>
+        </div>
+        <ol class="rhythm">
+          <li class="rh-open"><span class="rh-dot"></span><b>开场</b><em>5′ · 说规则</em></li>
+          <li class="rh-d1"><span class="rh-dot"></span><b>轻</b><em>先热身</em></li>
+          <li class="rh-d2"><span class="rh-dot"></span><b>中</b><em>慢慢打开</em></li>
+          <li class="rh-d3"><span class="rh-dot"></span><b>深</b><em>可选，不勉强</em></li>
+          <li class="rh-d1"><span class="rh-dot"></span><b>轻</b><em>回到轻松</em></li>
+          <li class="rh-close"><span class="rh-dot"></span><b>收尾</b><em>每人一句</em></li>
+        </ol>
+        <p class="b-note">不把最重的问题留在散场前。时长、人数变了，顺序不变。</p>
+      </article>
+
+      <article class="b tile b-6" data-reveal style="--stagger:1">
+        <div class="b-top">
+          <h3>跳过，不用解释</h3>
+          <span class="b-meta">规则本身就在保护安全感</span>
+        </div>
+        <div class="skip-demo" aria-hidden="true">
+          <div class="sd-card sd-from">
+            <span class="sd-tag">当前卡 · 中</span>
+            <p>“你上一次哭是因为什么事？”</p>
+          </div>
+          <div class="sd-arrow"><span>跳过</span><svg class="ico"><use href="#ico-arrow"/></svg></div>
+          <div class="sd-card sd-to">
+            <span class="sd-tag">同类补位 · 不更深</span>
+            <p>“我们之间有没有只有我们懂的梗？”</p>
+          </div>
+        </div>
+        <ul class="skip-rules">
+          <li><svg class="ico" aria-hidden="true"><use href="#ico-check"/></svg>说“跳过”就够了，不追问</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ico-check"/></svg>从同一类里补一张，深度不高于原卡，不重复</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ico-check"/></svg>一类没有备用卡了，这张直接拿掉</li>
+        </ul>
+      </article>
+
+      <article class="b tile b-5" data-reveal>
+        <div class="b-top">
+          <h3>四档人数，四种玩法</h3>
+          <span class="b-meta">2–60 人</span>
+        </div>
+        <div class="size-grid">
+          <div><b>2–4 人</b><span class="size-n">围坐轮流</span><em>每张卡每人都说</em></div>
+          <div><b>5–8 人</b><span class="size-n">每人 30 秒</span><em>一位主持控时</em></div>
+          <div><b>9–15 人</b><span class="size-n">分 3–4 组</span><em>每组一个话筒人</em></div>
+          <div><b>16 人以上</b><span class="size-n">按桌分组</span><em>每桌一套卡</em></div>
+        </div>
+      </article>
+
+      <article class="b tile b-7" data-reveal style="--stagger:1">
+        <div class="b-top">
+          <h3>到点只变色，不打断</h3>
+          <span class="b-meta">计时是提醒，不是裁判</span>
+        </div>
+        <div class="timer-demo" aria-hidden="true">
+          <div class="td-row td-ok">
+            <span class="td-time">2:10</span>
+            <div class="td-bar"><i style="width:72%"></i></div>
+            <span class="td-label"><b>正常</b>继续聊</span>
+          </div>
+          <div class="td-row td-warn">
+            <span class="td-time">3:00</span>
+            <div class="td-bar"><i style="width:100%"></i></div>
+            <span class="td-label"><b>到点</b>等他说完这句</span>
+          </div>
+          <div class="td-row td-late">
+            <span class="td-time">4:00</span>
+            <div class="td-bar"><i style="width:100%"></i></div>
+            <span class="td-label"><b>超 1 分钟</b>可以收住了</span>
+          </div>
+        </div>
+        <p class="b-note">没有提示音。手机放在桌上，也不会打断正在说话的人。</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="repos" class="wrap">
-  <h2 class="sec"><span class="neon n-coral">14 个仓库</span>，逐个核验过</h2>
-  <p class="muted">每张图是一个仓库的评分（分数为推断），最新提交和许可证于 2026-12-17 读取。</p>
-  <div class="figs"><figure><img src="media/repos/01.svg" alt="pagedjs/pagedjs 评分卡" loading="lazy" width="600" height="340"><figcaption>#1 pagedjs/pagedjs · 实测通过</figcaption></figure><figure><img src="media/repos/02.svg" alt="parallax/jsPDF 评分卡" loading="lazy" width="600" height="340"><figcaption>#2 parallax/jsPDF · 实测受限</figcaption></figure><figure><img src="media/repos/03.svg" alt="Hopding/pdf-lib 评分卡" loading="lazy" width="600" height="340"><figcaption>#3 Hopding/pdf-lib · 实测通过</figcaption></figure><figure><img src="media/repos/04.svg" alt="jhauberg/cards.py 评分卡" loading="lazy" width="600" height="340"><figcaption>#4 jhauberg/cards.py · 实测受限</figcaption></figure><figure><img src="media/repos/05.svg" alt="OfficeDev/microsoft-teams-apps-icebreaker 评分卡" loading="lazy" width="600" height="340"><figcaption>#5 OfficeDev/microsoft-teams-apps-icebreaker · 源码或文档可见</figcaption></figure><figure><img src="media/repos/06.svg" alt="MaibornWolff/retro 评分卡" loading="lazy" width="600" height="340"><figcaption>#6 MaibornWolff/retro · 源码或文档可见</figcaption></figure><figure><img src="media/repos/07.svg" alt="antoinejaussoin/retro-board 评分卡" loading="lazy" width="600" height="340"><figcaption>#7 antoinejaussoin/retro-board · 官方演示可见</figcaption></figure><figure><img src="media/repos/08.svg" alt="Hanziness/FocusTide 评分卡" loading="lazy" width="600" height="340"><figcaption>#8 Hanziness/FocusTide · 官方演示可见</figcaption></figure><figure><img src="media/repos/09.svg" alt="WhiteShunpo/hitster-card-generator 评分卡" loading="lazy" width="600" height="340"><figcaption>#9 WhiteShunpo/hitster-card-generator · 源码或文档可见</figcaption></figure><figure><img src="media/repos/10.svg" alt="wuxue107/bookjs-eazy 评分卡" loading="lazy" width="600" height="340"><figcaption>#10 wuxue107/bookjs-eazy · 源码或文档可见</figcaption></figure><figure><img src="media/repos/11.svg" alt="excalidraw/excalidraw 评分卡" loading="lazy" width="600" height="340"><figcaption>#11 excalidraw/excalidraw · 官方演示可见</figcaption></figure><figure><img src="media/repos/12.svg" alt="emarco177/IceBreaker 评分卡" loading="lazy" width="600" height="340"><figcaption>#12 emarco177/IceBreaker · 源码或文档可见</figcaption></figure><figure><img src="media/repos/13.svg" alt="tldraw/tldraw 评分卡" loading="lazy" width="600" height="340"><figcaption>#13 tldraw/tldraw · 官方演示可见</figcaption></figure><figure><img src="media/repos/14.svg" alt="chiuki/friendspell 评分卡" loading="lazy" width="600" height="340"><figcaption>#14 chiuki/friendspell · 源码或文档可见</figcaption></figure></div>
+<!-- 03 抽卡台 -->
+<section class="section section-tool" id="tool">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <h2>抽卡台</h2>
+      <p>选好聊什么、几个人、聊多久、最深聊到哪。卡单、计时、主持稿和打印，都在这一屏。</p>
+    </header>
+
+    <div class="tool-grid" data-reveal>
+      <form id="setup" class="setup-panel" onsubmit="return false" aria-label="这一局的设置">
+        <div class="panel-head">
+          <span class="panel-title">这一局怎么聊</span>
+          <span class="panel-hint">改哪一项都会立刻重排</span>
+        </div>
+
+        <fieldset class="field">
+          <legend>聊什么 <small>可多选</small></legend>
+          <div id="cats" class="cat-list"></div>
+        </fieldset>
+
+        <div class="field field-split">
+          <div class="field-col">
+            <label for="people">几个人</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" aria-label="减少人数">−</button>
+              <input id="people" type="number" min="2" max="60" value="6" inputmode="numeric" aria-describedby="sizeZh">
+              <button type="button" class="step-btn" data-step="1" aria-label="增加人数">+</button>
+            </div>
+          </div>
+          <div class="field-col">
+            <label for="minutes">一共多少分钟</label>
+            <div class="range-row">
+              <input id="minutes" type="range" min="20" max="120" step="5" value="45" aria-describedby="minOut">
+              <output id="minOut" for="minutes">45</output>
+            </div>
+          </div>
+        </div>
+        <p id="sizeZh" class="size-note" aria-live="polite"></p>
+
+        <fieldset class="field">
+          <legend>最深聊到</legend>
+          <div class="seg" id="depth">
+            <label><input type="radio" name="d" value="1"><span><i></i>轻</span></label>
+            <label><input type="radio" name="d" value="2" checked><span><i></i><i></i>中</span></label>
+            <label><input type="radio" name="d" value="3"><span><i></i><i></i><i></i>深</span></label>
+          </div>
+          <p id="deepWarn" class="warn" hidden>打开“深”之前，先问大家一句：今天可以聊得深一点吗？</p>
+        </fieldset>
+
+        <div class="setup-actions">
+          <button id="reshuffle" type="button" class="btn btn-secondary btn-sm">换一批</button>
+          <button id="printSession" type="button" class="btn btn-quiet btn-sm"><svg class="ico" aria-hidden="true"><use href="#ico-print"/></svg>打印本局</button>
+          <button id="printAll" type="button" class="btn btn-quiet btn-sm"><svg class="ico" aria-hidden="true"><use href="#ico-print"/></svg>打印全部 100 张</button>
+        </div>
+        <p id="err" class="warn" role="alert" hidden></p>
+        <p class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> 翻卡 <span>·</span> <kbd>空格</kbd> 开始或暂停计时</p>
+      </form>
+
+      <div class="stage-col">
+        <div id="summary" class="summary" aria-live="polite"></div>
+
+        <article id="now" class="now-card" aria-live="polite">
+          <div class="now-head">
+            <p class="now-meta"><span id="nowNo"></span><span id="nowCat"></span><span id="nowDepth"></span></p>
+            <div class="clock-wrap">
+              <span id="clock" class="clock">0:00</span>
+              <span class="clock-limit">建议 <span id="limit">–</span> 分钟</span>
+            </div>
+          </div>
+          <h3 id="nowT"></h3>
+          <p id="nowH" class="now-h"></p>
+          <div class="tbar" id="tbar" role="progressbar" aria-label="本张卡计时进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="tfill"></i></div>
+          <div class="now-controls">
+            <button id="prev" type="button" class="btn btn-quiet btn-sm" aria-label="上一张">← 上一张</button>
+            <div class="now-primary">
+              <button id="play" type="button" class="btn btn-secondary">开始计时</button>
+              <button id="next" type="button" class="btn btn-primary">下一张 →</button>
+            </div>
+            <button id="skip" type="button" class="btn btn-quiet btn-sm">跳过这张</button>
+          </div>
+          <p id="toast" class="toast" role="status"></p>
+        </article>
+
+        <ol id="deck" class="deck" aria-label="本局卡单"></ol>
+      </div>
+    </div>
+
+    <div class="tool-extras" data-reveal>
+      <details class="panel host" open>
+        <summary><span class="sum-title">主持稿</span><span class="sum-sub">照着念就行</span></summary>
+        <ol id="host"></ol>
+      </details>
+      <details class="panel browse">
+        <summary><span class="sum-title">翻看全部 100 张</span><span class="sum-sub">按话题或引导搜索</span></summary>
+        <div class="browse-bar">
+          <div class="search-wrap">
+            <svg class="ico" aria-hidden="true"><use href="#ico-search"/></svg>
+            <input id="find" type="search" placeholder="搜话题或引导，例如：第一次、电影" aria-label="搜索话题卡">
+          </div>
+          <span id="findN" class="muted" aria-live="polite"></span>
+        </div>
+        <ul id="all" class="all"></ul>
+      </details>
+    </div>
+  </div>
 </section>
 
-<section id="report" class="wrap doc">
-<p>在线页面：<a href="https://wulinjun007.github.io/chat-11-neon-talk-cards/">https://wulinjun007.github.io/chat-11-neon-talk-cards/</a><br>仓库：<a href="https://github.com/wulinjun007/chat-11-neon-talk-cards">https://github.com/wulinjun007/chat-11-neon-talk-cards</a><br>来源对话：用户 Grok 对话「资产44｜原创社交话题卡设计」（导出于 /workspace/grok_chats/11.md）</p>
-<blockquote>
-<p>Grok 回复里提到的 docx 附件没有随对话导出，本站 100 张卡全部由本次重新原创撰写，不是复制 Grok 的卡。Grok 给出的“单张 2–6 分钟、一轮 40–70 分钟”等建议：来源：用户 Grok 对话，未独立核验，本站作为建议值沿用。价格、阈值标「建议值」，判断标「推断」。时间均为上海时间。</p>
-</blockquote>
-<h2>01 需求重写</h2>
-<h3>专家 4 问</h3>
-<table>
-<thead>
-<tr>
-<th>问题</th>
-<th>回答</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>谁会用、在什么场合用？</td>
-<td>读书会、城市搭子局、公司小组团建、老友聚会的组织者。共同点：人到齐了，但前 10 分钟冷场，组织者不想当“气氛组”（推断）。</td>
-</tr>
-<tr>
-<td>和市面上的破冰卡、桌游有什么区别？</td>
-<td>多数破冰卡要么太幼稚（“你最喜欢什么颜色”），要么太猛（一上来就聊人生遗憾）。这套卡按深度 1–3 标好，编排时先轻后深、轻收尾，并且每张都能无理由跳过（推断）。</td>
-</tr>
-<tr>
-<td>怎样才算“促进自然交流”？</td>
-<td>看三个现场信号：有没有人追问别人（而不是轮流背答案）、有没有人主动说“我也是”、结束后有没有人加好友或约下次。卡片的引导语都写成“说一个具体的小事”，就是为了让人有东西可接（推断）。</td>
-</tr>
-<tr>
-<td>交付成什么形态才能长期用？</td>
-<td>数据与呈现分离：100 张卡是一份结构化数据（话题、引导、时长、深度），可以生成网页抽卡台、A4 打印卡（已实测 12 页）和以后的小程序。主持说明、时间控制、跳过规则、人数版本都写进编排引擎，而不是只写在文档里。</td>
-</tr>
-</tbody></table>
-<h3>重写后的需求（①–⑤）</h3>
-<p>① 目标：做一套成年人用的原创话题卡和配套“局面编排”工具，让组织者 1 分钟内拿到一份适合当天人数和时长的卡单与主持稿。<br>② 范围：100 张卡，5 类各 20 张（陌生人破冰、老朋友回忆、兴趣探索、共同创作、团队合作）；每张含话题、引导、建议时长（2–6 分钟）、深度（1 轻 / 2 中 / 3 深）；人数 4 档（2–4 / 5–8 / 9–15 / 16+）。<br>③ 交付物：网页「今晚聊什么」抽卡台（选类、人数、时长、深度上限 → 卡单 + 主持稿 + 计时 + 跳过补位 + 打印）、A4 打印版、本报告。<br>④ 验收：编排单测 25 条全过；任一设置下总时长不超预算、首尾为轻话题、跳过后补位同类且不更深；Paged.js 把 100 张卡排成 12 页 A4；页面 HTTP 200。<br>⑤ 约束：卡片不涉及收入、政治、宗教、性取向等敏感追问；深度 3 的卡默认不出，需要组织者主动打开；不收集任何参与者信息；不定价上架，价格只给建议值。</p>
-<h3>和 HMI 主线的关系</h3>
-<p>话题卡编排本质上是“对话节奏设计”：轻 → 深 → 轻、超时不打断、随时可退出。这和座舱语音助手的多轮对话设计（何时追问、何时收住、用户说“算了”怎么退）是同一套交互功底，可以作为作品集里“对话体验设计”的一个非车载案例（推断）。</p>
-<h2>02 年薪分层 AI 思维（全部为推断）</h2>
-<table>
-<thead>
-<tr>
-<th>层级</th>
-<th>怎么用 AI 做这件事</th>
-<th>评估闭环</th>
-<th>对抗检查</th>
-<th>目标函数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>30–80w</td>
-<td>让 AI 出 300 个话题，自己挑 100 个改写</td>
-<td>找 3–5 个朋友试一局，记下冷场的卡</td>
-<td>让 AI 扮演“社恐参与者”逐张说哪张让人不舒服</td>
-<td>一局里冷场次数 ↓</td>
-</tr>
-<tr>
-<td>100–300w</td>
-<td>卡片结构化 + 编排引擎（本站），AI 只负责扩写同类变体</td>
-<td>每次活动后组织者标“好用 / 冷场 / 被跳过”，回写卡片权重</td>
-<td>换人群（同事 / 老友 / 陌生人）复测；专门测“深度跳级”是否让人不适</td>
-<td>跳过率、追问次数、复用率</td>
-</tr>
-<tr>
-<td>500w–千万</td>
-<td>做成组织者工具：按人群和场合自动推荐卡单，线下活动品牌合作</td>
-<td>活动后 7 天的“二次约见率”</td>
-<td>防止话题变成套路：定期淘汰高频卡、引入用户投稿并审核</td>
-<td>活动复购 × 组织者留存</td>
-</tr>
-<tr>
-<td>上亿</td>
-<td>线下社交基础设施：场地、活动、内容一体</td>
-<td>城市级的社交连接数据（需合规）</td>
-<td>隐私与伦理审查；防止被用于操控性社交</td>
-<td>健康连接数，而不是停留时长</td>
-</tr>
-</tbody></table>
-<p>注：层级只是思维方式对照，不代表做这件事能挣到对应收入。</p>
-<h2>03 GitHub 仓库核验</h2>
-<p>核验时间 2026-12-17 15:01 上海时间；通过 GitHub 连接器逐个读取仓库信息与最新提交，串行、间隔 ≥1.1 秒；GitHub 显示 NOASSERTION 的仓库另读了 LICENSE 原文。这次检索没找到在维护、能直接拿来用的中文话题卡项目，所以选的是能拆出来用的部件：打印排版、计时、回顾会、随机配对。分数是我按本方向需要打的，属于推断。</p>
-<p>权重：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10。</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>仓库</th>
-<th>★</th>
-<th>许可证</th>
-<th>最新提交（上海时间）</th>
-<th>适配/协同/追踪/维护</th>
-<th>总分</th>
-<th>标注</th>
-<th>用途</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td><a href="https://github.com/pagedjs/pagedjs">pagedjs/pagedjs</a></td>
-<td>1586</td>
-<td>MIT</td>
-<td>51a547d · 2026-12-17 03:12</td>
-<td>36 / 24 / 14 / 10</td>
-<td><strong>84</strong></td>
-<td>实测通过</td>
-<td>浏览器内把卡片排成 A4 打印页（CSS 分页）</td>
-<td>t1：100 张卡排成 12 页 A4，401ms，无报错</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a href="https://github.com/parallax/jsPDF">parallax/jsPDF</a></td>
-<td>31318</td>
-<td>MIT</td>
-<td>20d3299 · 2026-09-13 13:23</td>
-<td>30 / 22 / 13 / 10</td>
-<td><strong>75</strong></td>
-<td>实测受限</td>
-<td>浏览器里直接生成 PDF（中文要配 TrueType 字体）</td>
-<td>t4：12 页 Latin PDF 正常；嵌入 Noto CJK（CFF 轮廓）未生效、中文不可提取，需换 TrueType 中文字体</td>
-</tr>
-<tr>
-<td>3</td>
-<td><a href="https://github.com/Hopding/pdf-lib">Hopding/pdf-lib</a></td>
-<td>8723</td>
-<td>MIT</td>
-<td>93dd36e · 2021-11-12 08:13</td>
-<td>34 / 22 / 14 / 4</td>
-<td><strong>74</strong></td>
-<td>实测通过</td>
-<td>直接生成带中文字体的打印 PDF</td>
-<td>t2：12 页 PDF；需先子集化 Noto CJK；最近提交 2021-11</td>
-</tr>
-<tr>
-<td>4</td>
-<td><a href="https://github.com/jhauberg/cards.py">jhauberg/cards.py</a></td>
-<td>40</td>
-<td>MIT</td>
-<td>f9a6a56 · 2020-09-01 19:47</td>
-<td>34 / 20 / 12 / 4</td>
-<td><strong>70</strong></td>
-<td>实测受限</td>
-<td>CSV → 可裁切卡片页的静态生成器</td>
-<td>t3：100 张卡排成 12 页；仓库已归档，需固定 setuptools&lt;81 才能跑</td>
-</tr>
-<tr>
-<td>5</td>
-<td><a href="https://github.com/OfficeDev/microsoft-teams-apps-icebreaker">OfficeDev/microsoft-teams-apps-icebreaker</a></td>
-<td>176</td>
-<td>MIT</td>
-<td>edbab93 · 2023-03-18 00:30</td>
-<td>30 / 22 / 12 / 6</td>
-<td><strong>70</strong></td>
-<td>源码或文档可见</td>
-<td>在团队里随机配对两人聊天的机制</td>
-<td>最近提交 2023-03，维护慢</td>
-</tr>
-<tr>
-<td>6</td>
-<td><a href="https://github.com/MaibornWolff/retro">MaibornWolff/retro</a></td>
-<td>43</td>
-<td>MIT</td>
-<td>6b7d8fe · 2026-04-01 22:35</td>
-<td>26 / 22 / 12 / 9</td>
-<td><strong>69</strong></td>
-<td>源码或文档可见</td>
-<td>自托管回顾会：匿名卡片、分组、投票</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>7</td>
-<td><a href="https://github.com/antoinejaussoin/retro-board">antoinejaussoin/retro-board</a></td>
-<td>814</td>
-<td>GPL-3.0</td>
-<td>57b4100 · 2026-12-16 03:59</td>
-<td>26 / 22 / 13 / 7</td>
-<td><strong>68</strong></td>
-<td>官方演示可见</td>
-<td>成熟的回顾看板，主持流程可参考</td>
-<td>GPL-3.0，借思路不借代码</td>
-</tr>
-<tr>
-<td>8</td>
-<td><a href="https://github.com/Hanziness/FocusTide">Hanziness/FocusTide</a></td>
-<td>407</td>
-<td>MIT</td>
-<td>439d430 · 2024-11-23 01:44</td>
-<td>24 / 18 / 15 / 8</td>
-<td><strong>65</strong></td>
-<td>官方演示可见</td>
-<td>浏览器计时器的提醒与暂停交互</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>9</td>
-<td><a href="https://github.com/WhiteShunpo/hitster-card-generator">WhiteShunpo/hitster-card-generator</a></td>
-<td>57</td>
-<td>MIT</td>
-<td>9d141a6 · 2026-06-10 03:07</td>
-<td>28 / 18 / 10 / 8</td>
-<td><strong>64</strong></td>
-<td>源码或文档可见</td>
-<td>把数据批量变成可打印双面卡</td>
-<td>未试跑；依赖 Spotify 数据</td>
-</tr>
-<tr>
-<td>10</td>
-<td><a href="https://github.com/wuxue107/bookjs-eazy">wuxue107/bookjs-eazy</a></td>
-<td>232</td>
-<td>MIT</td>
-<td>be39b61 · 2024-08-01 15:54</td>
-<td>26 / 18 / 11 / 7</td>
-<td><strong>62</strong></td>
-<td>源码或文档可见</td>
-<td>中文社区的 HTML 分页打印插件</td>
-<td>最近提交 2024-08</td>
-</tr>
-<tr>
-<td>11</td>
-<td><a href="https://github.com/excalidraw/excalidraw">excalidraw/excalidraw</a></td>
-<td>137568</td>
-<td>MIT</td>
-<td>0d01218 · 2026-12-15 19:00</td>
-<td>18 / 24 / 10 / 10</td>
-<td><strong>62</strong></td>
-<td>官方演示可见</td>
-<td>“共同创作”类卡片的线上白板</td>
-<td>未试跑</td>
-</tr>
-<tr>
-<td>12</td>
-<td><a href="https://github.com/emarco177/IceBreaker">emarco177/IceBreaker</a></td>
-<td>235</td>
-<td>Apache-2.0</td>
-<td>785646a · 2025-08-15 14:48</td>
-<td>22 / 16 / 10 / 8</td>
-<td><strong>56</strong></td>
-<td>源码或文档可见</td>
-<td>用 AI 按资料生成开场话题</td>
-<td>依赖外部模型与资料检索，未试跑</td>
-</tr>
-<tr>
-<td>13</td>
-<td><a href="https://github.com/tldraw/tldraw">tldraw/tldraw</a></td>
-<td>51886</td>
-<td>tldraw 自定义许可</td>
-<td>4ef85f2 · 2026-12-11 22:33</td>
-<td>16 / 22 / 10 / 4</td>
-<td><strong>52</strong></td>
-<td>官方演示可见</td>
-<td>线上协作白板</td>
-<td>自定义许可（商用需另取授权，已读 LICENSE.md）</td>
-</tr>
-<tr>
-<td>14</td>
-<td><a href="https://github.com/chiuki/friendspell">chiuki/friendspell</a></td>
-<td>410</td>
-<td>Apache-2.0</td>
-<td>49346ff · 2017-11-24 00:45</td>
-<td>20 / 16 / 8 / 4</td>
-<td><strong>48</strong></td>
-<td>源码或文档可见</td>
-<td>线下派对破冰游戏的玩法设计</td>
-<td>2017 年后无提交</td>
-</tr>
-</tbody></table>
-<p>每仓一张图：media/repos/01.svg – 14.svg。三分支图：media/branches.svg。</p>
-<p><img src="media/branches.svg" alt="三分支图"></p>
-<h3>Top3 试跑</h3>
-<p>排名前三是 Paged.js（84）、jsPDF（75）、pdf-lib（74），三个都在本机跑过。另外加试了第 4 名 cards.py（70），因为它是唯一专门“从表格生成卡片”的工具。结果文件在 trials/t*_result.json。</p>
-<table>
-<thead>
-<tr>
-<th>试跑</th>
-<th>仓库</th>
-<th>做了什么</th>
-<th>结果</th>
-<th>状态</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>t1</td>
-<td>pagedjs/pagedjs 0.4.3</td>
-<td>用无头 Chromium 把 100 张卡按 3×3 排进 A4</td>
-<td>12 页，401ms，无报错</td>
-<td>实测通过</td>
-</tr>
-<tr>
-<td>t4</td>
-<td>parallax/jsPDF 4.2.1</td>
-<td>生成 12 页 A4，并嵌入 Noto CJK 字体写卡名</td>
-<td>12 页正常；中文没写进 PDF（控制台报 PubSub Error，pdftotext 提取不到中文）。原因推断：jsPDF 自定义字体只支持 TrueType 轮廓，Noto CJK 是 CFF 轮廓</td>
-<td>实测受限</td>
-</tr>
-<tr>
-<td>t2</td>
-<td>Hopding/pdf-lib 1.17.1 + fontkit</td>
-<td>子集化 Noto CJK，逐张绘制 100 张卡，按中文行首禁则换行</td>
-<td>12 页，202KB，约 115ms；首卡可提取，行首无标点</td>
-<td>实测通过</td>
-</tr>
-<tr>
-<td>t3</td>
-<td>jhauberg/cards.py（已归档）</td>
-<td>由 CSV 和 HTML 模板生成卡片页</td>
-<td>100 张卡，12 页，中文正常；新版 Python 要装 setuptools&lt;81</td>
-<td>实测受限</td>
-</tr>
-</tbody></table>
-<p>复制运行（在 trials/ 目录下）：</p>
-<pre><code class="language-bash">npm i pagedjs@0.4.3 pdf-lib@1.17.1 @pdf-lib/fontkit@1.1.1 jspdf playwright
-node t1_pagedjs.cjs        # Paged.js → out/pagedjs-a4.pdf
-node t2_pdflib.mjs         # pdf-lib → out/cards-a4.pdf（需 fonttools 做字体子集）
-node t4_jspdf.mjs          # jsPDF → out/jspdf-a4.pdf（中文受限，见上）
-python3 -m venv venv &amp;&amp; venv/bin/pip install &quot;setuptools&lt;81&quot; docopt
-git clone --depth 1 https://github.com/jhauberg/cards.py ext-cards.py
-venv/bin/python t3_cardspy.py
-</code></pre>
-<p>jsPDF 的受限可以这样解决（未实测）：换一个 TrueType 轮廓的中文字体，用 jsPDF 官方 fontconverter 转成 JS 后再 addFont。</p>
-<h3>最值得移植的机制</h3>
-<p><strong>Paged.js 的“用网页 CSS 直接排打印页”</strong>：卡片数据只维护一份，网页抽卡台和 A4 打印版用同一份数据、同一套样式变量，改一张卡两边同时更新。第二值得移植的是 microsoft-teams-apps-icebreaker 的“随机配对 + 下次换人”机制，可用于 16 人以上场次的分桌。</p>
-<h2>04 第一性原理</h2>
-<table>
-<thead>
-<tr>
-<th>问题</th>
-<th>回答</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1 人为什么在聚会上冷场？</td>
-<td>不是没话说，而是不知道“说什么才安全、说多少才合适”。卡片的作用是同时给出话题和边界。</td>
-</tr>
-<tr>
-<td>2 一张好卡的最小要素？</td>
-<td>一个具体的问题 + 一句降低门槛的引导 + 一个时长。缺了引导，人会答得很空；缺了时长，话多的人会占满全场。</td>
-</tr>
-<tr>
-<td>3 为什么必须能跳过？</td>
-<td>被迫回答会让人从“参与者”变成“被审问者”，后面的卡都会答得更保守。跳过是安全感的来源（推断）。</td>
-</tr>
-<tr>
-<td>4 深度怎么安排？</td>
-<td>先轻后深、最后轻收尾；深度 3 默认关闭，由组织者判断场合再打开。</td>
-</tr>
-<tr>
-<td>5 人数变了什么跟着变？</td>
-<td>每人发言时长和分组方式。人越多，越要拆小组，否则多数人只是在听。</td>
-</tr>
-<tr>
-<td>6 最小可验证单元？</td>
-<td>一局 45 分钟、4–8 人、8–10 张卡。</td>
-</tr>
-<tr>
-<td>7 怎么判断这套卡真的有用？</td>
-<td>结束时有没有人主动约下一次；被跳过最多的卡要改写或淘汰。</td>
-</tr>
-</tbody></table>
-<p><strong>结论行动</strong>：先用本站生成一份“4–8 人 / 45 分钟 / 破冰 + 兴趣”的卡单，在你下一次的小聚上试一局，记下被跳过和冷场的卡（建议用打印版，手机计时）；跑满 3 局再决定是否做实体卡。实体卡建议定价 ¥39–69 / 套（建议值）。</p>
-<h2>05 建站说明</h2>
-<ul>
-<li>视觉风格：<strong>夜聊酒馆·霓虹灯牌</strong>——深砖棕底、霓虹珊瑚 / 柠黄 / 薄荷描边发光字、圆角“灯牌”卡片，像小酒馆墙上的灯箱。与 30 个副业站和其它对话站都不同（已登记在 /workspace/chat-sites/STYLES_CLAIMED.md），没有紫蓝渐变。</li>
-<li>交互工具：<strong>今晚聊什么 · 抽卡台</strong>（index.html#tool）。选分类、人数、总时长、深度上限 → 生成卡单（先轻后深再轻）、主持稿；逐张翻卡计时，超时变色但不打断；“跳过”一键补位；可换一批（换随机种子）、浏览全部 100 张、打印 A4 卡片（浏览器打印，3×3）。</li>
-<li>图片：酒馆夜景与卡片照片共 2 张，均为 AI 生成，已在页面标注。</li>
-<li>部署：main 与 gh-pages 两个分支，Pages 只从 gh-pages 提供，含 .nojekyll。</li>
-</ul>
-<h3>交付物：主持说明</h3>
-<ol>
-<li>开场 5 分钟：说清三条规则——任何一张卡都可以跳过，不用解释；说多说少都可以；在这里听到的事，不往外传。</li>
-<li>主持只做三件事：读卡、计时、在有人说完后用一句话承接（“谢谢，这个细节很好”），不评价、不追问隐私。</li>
-<li>时间到了不打断正在说的人，等他说完这句再换卡。</li>
-<li>有人连续跳过两张，换一类更轻的卡，不要问为什么。</li>
-<li>收尾 5 分钟：每人一句今天印象最深的一刻，不想说就说“过”。</li>
-</ol>
-<h3>交付物：时间控制</h3>
-<p>单张卡 2–6 分钟（建议值，来源：用户 Grok 对话，未独立核验）；人数系数：2–4 人 ×1，5–8 人 ×1.5（每人限 30 秒），9–15 人分组 + 每张加 2 分钟分享，16 人以上按桌 + 每张加 3 分钟抽桌分享；一局建议 40–70 分钟，开场、收尾各 5 分钟。</p>
-<h3>交付物：可跳过规则</h3>
-<ul>
-<li>任何人、任何一张卡都可以说“跳过”，不需要解释，主持不追问。</li>
-<li>全组都跳过时，主持换一张同类、深度不更高的卡（抽卡台自动补位）。</li>
-<li>深度 3 的卡默认不出现；打开前主持要先问一句“今天可以聊得深一点吗？”。</li>
-</ul>
-<h3>交付物：不同人数版本</h3>
-<table>
-<thead>
-<tr>
-<th>人数</th>
-<th>玩法</th>
-<th>主持</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>2–4 人</td>
-<td>围坐轮流，每张卡每人都说</td>
-<td>抽卡的人当这一张的主持</td>
-</tr>
-<tr>
-<td>5–8 人</td>
-<td>每人限 30 秒，想多说的下一轮补充</td>
-<td>一位主持控时</td>
-</tr>
-<tr>
-<td>9–15 人</td>
-<td>3–4 人一组各聊，每张留 2 分钟每组一句分享</td>
-<td>主持只管计时和换卡，每组一位“话筒人”</td>
-</tr>
-<tr>
-<td>16 人以上</td>
-<td>4–6 人一桌，每桌一套打印卡，全场统一换卡，最后 3 分钟抽 2–3 桌分享</td>
-<td>总主持 + 每桌桌长</td>
-</tr>
-</tbody></table>
-<h3>交付物：100 张卡全表</h3>
-<p>原创，CC BY 4.0（署名即可使用）。</p>
-<h4>陌生人破冰</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>话题</th>
-<th>引导</th>
-<th>分钟</th>
-<th>深度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>001</td>
-<td>今天来这儿之前，你在做什么？</td>
-<td>说一件具体的小事就行：刚吃完的饭、路上看到的东西。</td>
-<td>2</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>002</td>
-<td>你手机里最近一张照片拍的是什么？</td>
-<td>可以只描述，不用给人看。说说当时为什么想拍。</td>
-<td>2</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>003</td>
-<td>你的名字有没有被叫错或者起外号的经历？</td>
-<td>讲一个叫法，以及你喜不喜欢它。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>004</td>
-<td>最近一次被陌生人帮了一把，是什么情况？</td>
-<td>大小都算：指路、让座、递纸巾。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>005</td>
-<td>你在哪种天气里状态最好？</td>
-<td>说说那种天气里你通常会做什么。</td>
-<td>2</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>006</td>
-<td>如果明天突然多出一个小时，你会拿来干嘛？</td>
-<td>先说第一反应，再说一个“其实更想做的”。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>007</td>
-<td>你最常点的一道外卖是什么？</td>
-<td>说说为什么吃不腻，或者哪天终于吃腻了。</td>
-<td>2</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>008</td>
-<td>有没有一个你一直想去、但还没去成的地方？</td>
-<td>可以很近，比如楼下新开的店。卡住你的是什么？</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>009</td>
-<td>你小时候以为长大后会做什么工作？</td>
-<td>和现在比，差得远吗？</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>010</td>
-<td>你身上有没有一件东西陪了你很多年？</td>
-<td>钥匙扣、杯子、一件外套都行。它是怎么来的？</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>011</td>
-<td>你最近学会的一个小技能是什么？</td>
-<td>哪怕是煎蛋不破、某个快捷键。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>012</td>
-<td>你是早起的人还是晚睡的人？</td>
-<td>举一个最能说明这一点的场景。</td>
-<td>2</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>013</td>
-<td>别人第一次见你，最常误会你什么？</td>
-<td>说说真实的你是什么样。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>014</td>
-<td>你最近一次笑到停不下来，是因为什么？</td>
-<td>讲个大概就行，不用复原笑点。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>015</td>
-<td>你有没有一个固定的“充电”方式？</td>
-<td>累了之后，你会去哪里、做什么、跟谁待着？</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>016</td>
-<td>你最喜欢的一个声音是什么？</td>
-<td>下雨、锅里的油、地铁报站……说说它让你想到什么。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>017</td>
-<td>你今年做过最冲动的一个决定是什么？</td>
-<td>结果怎么样？还会再来一次吗？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>018</td>
-<td>你所在的城市，有哪个地方是你私藏的？</td>
-<td>不用说具体位置，说说它为什么让你喜欢。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>019</td>
-<td>你会怎么向一个小朋友介绍你的工作？</td>
-<td>用他能听懂的话，一两句。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>020</td>
-<td>今天在场的人里，你最想问谁一个问题？</td>
-<td>可以现在就问，对方可以选择跳过。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-</tbody></table>
-<h4>老朋友回忆</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>话题</th>
-<th>引导</th>
-<th>分钟</th>
-<th>深度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>021</td>
-<td>我们第一次见面的场景，你还记得什么细节？</td>
-<td>各自说一个对方可能忘了的细节。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>022</td>
-<td>有没有一顿饭，你到现在还记得？</td>
-<td>谁在、吃了什么、聊了什么。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>023</td>
-<td>说一件我们一起做过、现在想起来很傻的事。</td>
-<td>当时觉得理所当然，现在想想好笑的那种。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>024</td>
-<td>这些年你身上变化最大的是什么？</td>
-<td>请其他人也补充他们看到的变化。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>025</td>
-<td>有没有一句话，是某个人曾经对你说、你一直记着的？</td>
-<td>不必说出是谁。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>026</td>
-<td>你还留着哪件和大家有关的旧物？</td>
-<td>照片、车票、聊天截图都算。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>027</td>
-<td>我们一起经历过的最狼狈的一次是哪次？</td>
-<td>迷路、下雨、赶不上车……后来怎么解决的？</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>028</td>
-<td>如果能回到我们认识的那一年，你想对当时的自己说什么？</td>
-<td>只说一句，可以是提醒，也可以是安慰。</td>
-<td>4</td>
-<td>深</td>
-</tr>
-<tr>
-<td>029</td>
-<td>这些年里，你最感谢在座的谁做过的一件事？</td>
-<td>具体到那件事，而不是“一直以来”。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>030</td>
-<td>我们以前常去的地方，现在还在吗？</td>
-<td>如果不在了，你最怀念它的什么？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>031</td>
-<td>说一首能让你立刻想起某段日子的歌。</td>
-<td>不用唱，说说那段日子。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>032</td>
-<td>你对在座某个人的第一印象是什么？后来变了吗？</td>
-<td>说的人负责好意，听的人可以笑着反驳。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>033</td>
-<td>有没有哪次分开或失联，现在想想有点可惜？</td>
-<td>不需要说原因，说说那时的感受。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>034</td>
-<td>我们之间有没有只有我们懂的梗？</td>
-<td>讲给新加入的人听，看他能不能懂。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>035</td>
-<td>你上一次哭是因为什么事？</td>
-<td>愿意说就说，不愿意直接跳过。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>036</td>
-<td>那段时间你最常担心什么？现在还担心吗？</td>
-<td>挑一个具体时期，比如毕业那年。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>037</td>
-<td>有哪件事你一直想道谢或道歉，却没说出口？</td>
-<td>可以只说事情，不说对象。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>038</td>
-<td>你觉得我们这群人为什么能一直联系到现在？</td>
-<td>每人说一个原因。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>039</td>
-<td>下一次大家见面，你想一起做什么？</td>
-<td>越具体越好：时间、地点、要带什么。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>040</td>
-<td>今天聊到的哪件事，你回去之后还会想起？</td>
-<td>最后一轮，每人一句。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-</tbody></table>
-<h4>兴趣探索</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>话题</th>
-<th>引导</th>
-<th>分钟</th>
-<th>深度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>041</td>
-<td>你最近一次因为某件事忘了时间，是在做什么？</td>
-<td>这件事里最让你着迷的是哪个部分？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>042</td>
-<td>有没有一个爱好，你开始过但放下了？</td>
-<td>为什么停了？还想捡回来吗？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>043</td>
-<td>你最想推荐给在座的一本书、一部剧或一个播客是什么？</td>
-<td>用一句话说服大家，不剧透。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>044</td>
-<td>如果有人请你上一节 30 分钟的课，你会教什么？</td>
-<td>可以是很小的东西，比如怎么挑西瓜。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>045</td>
-<td>你会为哪件事花一笔别人觉得不值的钱？</td>
-<td>说说你觉得它值在哪。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>046</td>
-<td>你最近在网上看过最久的一个领域是什么？</td>
-<td>为什么一直刷下去？</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>047</td>
-<td>你有没有一个“只有自己知道很厉害”的本事？</td>
-<td>现场展示也行，不展示也行。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>048</td>
-<td>你最喜欢的一家小店是什么样的？</td>
-<td>不用说店名，说说它和别的店哪里不一样。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>049</td>
-<td>如果能免费学一门手艺，你选什么？</td>
-<td>说说你想象中学会之后的一天。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>050</td>
-<td>你最近一次去看展、演出或比赛是什么时候？</td>
-<td>最记得的一个瞬间是什么？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>051</td>
-<td>你收藏过什么东西吗？</td>
-<td>哪怕只是电影票根或贴纸。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>052</td>
-<td>你玩过最上头的一款游戏是哪款？</td>
-<td>上头到什么程度？</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>053</td>
-<td>你有没有某个领域，越了解越觉得自己不懂？</td>
-<td>说说你卡住的那个地方。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>054</td>
-<td>你喜欢一个人做的事，还是一群人做的事？</td>
-<td>各举一个例子。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>055</td>
-<td>你最近做过的一件“没什么用但很开心”的事是什么？</td>
-<td>不用解释意义。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>056</td>
-<td>如果给你一周完全空白的假期，第三天你在干嘛？</td>
-<td>第一二天大家都差不多，第三天才是真实的你。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>057</td>
-<td>你最想和在座谁一起尝试一个新爱好？</td>
-<td>说出你想拉他一起做的事。</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>058</td>
-<td>你身边有没有一个人，因为爱好让你很佩服？</td>
-<td>说说他做到了什么。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>059</td>
-<td>你小时候痴迷过但现在完全不碰的东西是什么？</td>
-<td>为什么后来不碰了？</td>
-<td>3</td>
-<td>中</td>
-</tr>
-<tr>
-<td>060</td>
-<td>今天听到的哪个爱好，你最想回去试试？</td>
-<td>说出来，大家帮你定一个开始的日子。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-</tbody></table>
-<h4>共同创作</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>话题</th>
-<th>引导</th>
-<th>分钟</th>
-<th>深度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>061</td>
-<td>一起编一个故事：每人一句，开头是“那天电梯停在了 13 楼”。</td>
-<td>按座位顺序接龙，每人最多 15 秒。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>062</td>
-<td>给在座的人各起一个超能力，要和他的性格有关。</td>
-<td>被起的人可以申请改一个。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>063</td>
-<td>一起设计一家只开一天的店：卖什么、开在哪、叫什么名字。</td>
-<td>3 分钟讨论，1 分钟派一人介绍。</td>
-<td>6</td>
-<td>中</td>
-</tr>
-<tr>
-<td>064</td>
-<td>每人画一个 10 秒钟的小图，其他人猜它是什么。</td>
-<td>画得越差越好，计时严格。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>065</td>
-<td>一起给今天这次见面起个标题，像一部电影那样。</td>
-<td>每人提一个，最后投票。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>066</td>
-<td>假设我们要一起出一本小册子，每人负责一页，你写什么？</td>
-<td>说主题就行，不用真的写。</td>
-<td>5</td>
-<td>中</td>
-</tr>
-<tr>
-<td>067</td>
-<td>一起编一句新的口头禅，并约定它的用法。</td>
-<td>要能在下次见面时真的用上。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>068</td>
-<td>一起列出“成年人最需要但没人教的 5 件事”。</td>
-<td>每人至少贡献一条。</td>
-<td>5</td>
-<td>中</td>
-</tr>
-<tr>
-<td>069</td>
-<td>用三个词描述你的这一周，其他人把它们连成一句话。</td>
-<td>轮流进行，每轮一个人。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>070</td>
-<td>一起发明一个节日：日期、名字、大家要做什么。</td>
-<td>节日的规矩至少要有一条奇怪的。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>071</td>
-<td>为在座某个人设计一张他的“说明书”：开关在哪、怎么充电。</td>
-<td>本人负责最后修改。</td>
-<td>5</td>
-<td>中</td>
-</tr>
-<tr>
-<td>072</td>
-<td>一起写一封给一年后的这群人的信，每人一句。</td>
-<td>主持人记下来，约定一年后再看。</td>
-<td>6</td>
-<td>深</td>
-</tr>
-<tr>
-<td>073</td>
-<td>给附近的一样东西编一段来历。</td>
-<td>可以是桌上的杯子、窗外的树。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>074</td>
-<td>一起想一个只有我们能玩的小游戏规则。</td>
-<td>3 分钟内定好，然后玩一局。</td>
-<td>6</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>075</td>
-<td>每人说一个场景，下一个人给它配一句台词。</td>
-<td>像给电影配字幕。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>076</td>
-<td>一起把一件烦心事改编成一个童话。</td>
-<td>当事人先用一句话说事情，大家来改编。</td>
-<td>6</td>
-<td>中</td>
-</tr>
-<tr>
-<td>077</td>
-<td>一起选一首歌作为今天的主题曲，并说出理由。</td>
-<td>有分歧就投票。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>078</td>
-<td>设计一道菜，用在座每个人的一个特点作为食材。</td>
-<td>说说这道菜是什么味道。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>079</td>
-<td>一起拟一份“理想周末”的时间表，从早到晚。</td>
-<td>每人认领一个时段来填。</td>
-<td>5</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>080</td>
-<td>一起给今天的对话做一个三句话的总结。</td>
-<td>第一句是开头，第二句是高潮，第三句是结尾。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-</tbody></table>
-<h4>团队合作</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>话题</th>
-<th>引导</th>
-<th>分钟</th>
-<th>深度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>081</td>
-<td>说一次你觉得团队配合得特别顺的经历。</td>
-<td>顺在哪里？是人、流程还是运气？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>082</td>
-<td>你在团队里最常扮演什么角色？</td>
-<td>发起者、收尾的人、救火的人、提问的人……</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>083</td>
-<td>哪种沟通方式最让你省心？</td>
-<td>文字、电话、当面、先写再聊……说说原因。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>084</td>
-<td>你希望同事第一次和你合作时知道你的什么习惯？</td>
-<td>比如“我回消息慢但会回”。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>085</td>
-<td>说一个你从同事身上学到的具体做法。</td>
-<td>具体到动作，比如怎么写周报。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>086</td>
-<td>遇到分歧时，你通常先做什么？</td>
-<td>举一个最近的例子，不必点名。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>087</td>
-<td>什么样的会议让你觉得值得开？</td>
-<td>说一个特征就好。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>088</td>
-<td>你最近一次求助同事是为了什么？</td>
-<td>求助之前犹豫了多久？</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>089</td>
-<td>如果团队有一天不用开任何会，你会用这些时间做什么？</td>
-<td>说真实想法。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>090</td>
-<td>你觉得我们团队目前最被低估的能力是什么？</td>
-<td>举一个体现这种能力的瞬间。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>091</td>
-<td>一起完成：用 5 分钟列出团队里“大家都在做、但从没被说出来”的工作。</td>
-<td>主持人记录，结束时念一遍。</td>
-<td>6</td>
-<td>中</td>
-</tr>
-<tr>
-<td>092</td>
-<td>你做过最失败的一次项目，学到了什么？</td>
-<td>只说学到的，不用复盘细节。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>093</td>
-<td>给团队提一个本周就能做的小改进。</td>
-<td>要小到明天就能开始。</td>
-<td>4</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>094</td>
-<td>你在什么时候最需要别人别来打扰？</td>
-<td>说出你的“勿扰信号”。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>095</td>
-<td>说一件你想感谢团队里某个人、但一直没正式说的事。</td>
-<td>可以当面说，也可以写纸条。</td>
-<td>5</td>
-<td>深</td>
-</tr>
-<tr>
-<td>096</td>
-<td>一起排序：团队现在最需要的三件事是什么？</td>
-<td>先各自写，再合并排序。</td>
-<td>6</td>
-<td>中</td>
-</tr>
-<tr>
-<td>097</td>
-<td>你理想中的周五下午是什么样的？</td>
-<td>工作和非工作都可以说。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>098</td>
-<td>如果新同事明天入职，你最想提醒他什么？</td>
-<td>只说一条，最好是你自己踩过的坑。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-<tr>
-<td>099</td>
-<td>你觉得我们一年后会在为什么事情忙？</td>
-<td>说一个预测，大家一年后验证。</td>
-<td>4</td>
-<td>中</td>
-</tr>
-<tr>
-<td>100</td>
-<td>用一个词描述今天的讨论，并说为什么。</td>
-<td>最后一轮，每人一个词。</td>
-<td>3</td>
-<td>轻</td>
-</tr>
-</tbody></table>
-<h2>06 100× 分析（只分析，不改代码）</h2>
-<table>
-<thead>
-<tr>
-<th>放大 100 倍的是什么</th>
-<th>会先坏掉什么</th>
-<th>应对（分析）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>卡从 100 张到 1 万张</td>
-<td>质量参差、重复话题</td>
-<td>每张卡记“跳过率 / 冷场率”，低于阈值自动下架；人工审核新卡</td>
-</tr>
-<tr>
-<td>场次从 1 场到 100 场/周</td>
-<td>老用户遇到重复卡</td>
-<td>记住每个组织者用过的卡，下次优先没用过的</td>
-</tr>
-<tr>
-<td>人数从 8 人到 800 人</td>
-<td>单一主持失效</td>
-<td>已有 16+ 人分桌规则；再大要有桌长培训和统一计时广播</td>
-</tr>
-<tr>
-<td>语言从中文到多语</td>
-<td>话题的文化前提不同（如外卖、地铁）</td>
-<td>话题与引导分离翻译，按地区替换例子</td>
-</tr>
-<tr>
-<td>场景从线下到线上</td>
-<td>计时和轮流发言靠主持手动</td>
-<td>线上需要发言队列与静音控制</td>
-</tr>
-<tr>
-<td>用户投稿开放</td>
-<td>出现冒犯或操控性话题</td>
-<td>投稿审核 + 敏感词 + 深度复核</td>
-</tr>
-</tbody></table>
-<h2>07 20 个风险（对照 HMI 主线）</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>风险</th>
-<th>对 HMI 主线影响</th>
-<th>处置</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>占用转岗准备时间</td>
-<td>高</td>
-<td>每周上限 3 小时（建议值）</td>
-</tr>
-<tr>
-<td>2</td>
-<td>作品集里显得和汽车无关</td>
-<td>中</td>
-<td>讲成“多轮对话节奏设计”案例，对照语音助手</td>
-</tr>
-<tr>
-<td>3</td>
-<td>话题让人不适</td>
-<td>中</td>
-<td>深度分级 + 默认关闭深度 3 + 随时跳过</td>
-</tr>
-<tr>
-<td>4</td>
-<td>卡片被认为抄袭</td>
-<td>中</td>
-<td>全部重写，保留创作记录（git 历史）</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Grok 的时长建议未核实</td>
-<td>低</td>
-<td>标建议值，用实测调整</td>
-</tr>
-<tr>
-<td>6</td>
-<td>冷场仍然发生</td>
-<td>中</td>
-<td>记录冷场卡，3 局后改写</td>
-</tr>
-<tr>
-<td>7</td>
-<td>主持人不会用</td>
-<td>中</td>
-<td>主持稿自动生成，开场话术写死</td>
-</tr>
-<tr>
-<td>8</td>
-<td>手机计时打断氛围</td>
-<td>低</td>
-<td>超时只变色不响铃</td>
-</tr>
-<tr>
-<td>9</td>
-<td>打印字体缺失</td>
-<td>中</td>
-<td>t2 已验证 Noto CJK 子集嵌入</td>
-</tr>
-<tr>
-<td>10</td>
-<td>jsPDF 中文不可用</td>
-<td>低</td>
-<td>打印走浏览器或 pdf-lib</td>
-</tr>
-<tr>
-<td>11</td>
-<td>cards.py 已归档</td>
-<td>低</td>
-<td>只作参考，不依赖</td>
-</tr>
-<tr>
-<td>12</td>
-<td>实体卡成本高</td>
-<td>中</td>
-<td>先卖 PDF，后做实体（建议值）</td>
-</tr>
-<tr>
-<td>13</td>
-<td>定价无依据</td>
-<td>中</td>
-<td>全部标建议值</td>
-</tr>
-<tr>
-<td>14</td>
-<td>用户隐私</td>
-<td>低</td>
-<td>工具不收集任何信息</td>
-</tr>
-<tr>
-<td>15</td>
-<td>团队卡被当成绩效考察</td>
-<td>中</td>
-<td>主持稿强调不评价、可跳过</td>
-</tr>
-<tr>
-<td>16</td>
-<td>跨文化不适用</td>
-<td>低</td>
-<td>先只做中文场景</td>
-</tr>
-<tr>
-<td>17</td>
-<td>被当成恋爱/约会卡</td>
-<td>低</td>
-<td>分类与引导写明场合</td>
-</tr>
-<tr>
-<td>18</td>
-<td>深度卡在职场场合被打开</td>
-<td>中</td>
-<td>团队类深度 3 卡仅 3 张，且需主动开启</td>
-</tr>
-<tr>
-<td>19</td>
-<td>维护断档</td>
-<td>低</td>
-<td>纯前端，卡片是一份数据文件</td>
-</tr>
-<tr>
-<td>20</td>
-<td>面试官看不出交互价值</td>
-<td>中</td>
-<td>展示编排规则与跳过补位的设计理由</td>
-</tr>
-</tbody></table>
-<h2>08 20 个心智模型 + 额外模型</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>模型</th>
-<th>用法</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>第一性原理</td>
-<td>拆到“话题 + 引导 + 时长”</td>
-</tr>
-<tr>
-<td>2</td>
-<td>心理安全感</td>
-<td>无理由跳过是全部设计的地基</td>
-</tr>
-<tr>
-<td>3</td>
-<td>峰终定律</td>
-<td>轻收尾，让最后的感受是轻松的</td>
-</tr>
-<tr>
-<td>4</td>
-<td>渐进披露</td>
-<td>深度 1 → 2 → 3</td>
-</tr>
-<tr>
-<td>5</td>
-<td>互惠</td>
-<td>引导语鼓励“我也是”式接话</td>
-</tr>
-<tr>
-<td>6</td>
-<td>具体胜于抽象</td>
-<td>每条引导都要求“说一件具体的小事”</td>
-</tr>
-<tr>
-<td>7</td>
-<td>认知负荷</td>
-<td>一次只翻一张卡</td>
-</tr>
-<tr>
-<td>8</td>
-<td>帕金森定律</td>
-<td>不设时长，话题会被拉满</td>
-</tr>
-<tr>
-<td>9</td>
-<td>社会认同</td>
-<td>主持先示范回答第一张</td>
-</tr>
-<tr>
-<td>10</td>
-<td>损失厌恶</td>
-<td>不点名、不罚，避免怕说错</td>
-</tr>
-<tr>
-<td>11</td>
-<td>默认值效应</td>
-<td>深度 3 默认关</td>
-</tr>
-<tr>
-<td>12</td>
-<td>冗余备份</td>
-<td>每类留备用卡供补位</td>
-</tr>
-<tr>
-<td>13</td>
-<td>小组规模效应</td>
-<td>超过 8 人就拆组</td>
-</tr>
-<tr>
-<td>14</td>
-<td>最小可行产品</td>
-<td>先一局 45 分钟</td>
-</tr>
-<tr>
-<td>15</td>
-<td>反馈回路</td>
-<td>跳过与冷场回写到卡片</td>
-</tr>
-<tr>
-<td>16</td>
-<td>奥卡姆剃刀</td>
-<td>不做积分、输赢</td>
-</tr>
-<tr>
-<td>17</td>
-<td>林迪效应</td>
-<td>回忆、兴趣这类话题长期有效</td>
-</tr>
-<tr>
-<td>18</td>
-<td>二阶效应</td>
-<td>话题太深 → 参与者下次不来</td>
-</tr>
-<tr>
-<td>19</td>
-<td>复利</td>
-<td>卡片库越用越准</td>
-</tr>
-<tr>
-<td>20</td>
-<td>设计约束</td>
-<td>每张卡一句话能读完</td>
-</tr>
-<tr>
-<td>额外</td>
-<td>邓巴数</td>
-<td>16 人以上分桌的依据之一</td>
-</tr>
-<tr>
-<td>额外</td>
-<td>破窗效应</td>
-<td>一张冒犯卡就会毁掉整套卡的信任</td>
-</tr>
-</tbody></table>
-<h2>09 五轮去 AI 味</h2>
-<p>详见 iterations/ROUND_LOG.md。</p>
-<ul>
-<li><strong>R1 卡单摘要像公式</strong>：抽卡台顶部写成“7 张卡 · 卡片 34.5 分钟 + 开场 5 + 收尾 5 = 44.5 分钟（预算 45）· 备用 33 张”，卡片小格里用“4.5′”这种撇号，像程序输出，组织者要自己算。</li>
-<li><strong>R2 三分支图和引擎规则对不上</strong>：media/branches.svg 的“人工退回”分支写“补一张同类更轻的卡”，但引擎 skip() 实际是“同类、深度不高于原卡”，可能补到同样深度的卡。图比代码承诺得多。</li>
-<li><strong>R3 报告里有核实不了的套话</strong>：03 节开头写了“搜 icebreaker 多是安全工具和 FPGA 板”，这次核验记录里没有这条证据；jsPDF 的用途写成“前端生成 PDF 的另一选择”，说了等于没说。</li>
-<li><strong>R4 搜索框的示例词搜不到东西</strong>：“翻看全部 100 张”的占位提示写“例如：旅行”，但 100 张卡里没有一张含“旅行”，照着输入会得到空列表，且没有任何提示。交互测试第一次就因此失败（26/27）。</li>
-<li><strong>R5 打印卡每张都印许可证</strong>：打印出来 100 张卡，每张底部都印“CC BY 4.0”，像模板水印，玩的人用不上；真正需要提醒的“可以跳过”被挤在一起。</li>
-</ul>
-<p><a id="verify"></a></p>
-<h2>10 验证（#verify）</h2>
-<p>更新于 2026-12-17 16:38 上海时间。本节只放验证结果，命令都可复制重跑。</p>
-<table>
-<thead>
-<tr>
-<th>项</th>
-<th>结果</th>
-<th>命令 / 证据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>引擎单测</td>
-<td>25 / 25 通过</td>
-<td>node tests/*.test.cjs → tests/unit_result.json</td>
-</tr>
-<tr>
-<td>交互测试（本地）</td>
-<td>28 / 28 通过</td>
-<td>node tests/ui.cjs <a href="http://localhost:PORT/">http://localhost:PORT/</a> → tests/ui_result.json</td>
-</tr>
-<tr>
-<td>交互测试（线上）</td>
-<td>28 / 28 通过</td>
-<td>node tests/ui.cjs <a href="https://wulinjun007.github.io/chat-11-neon-talk-cards/">https://wulinjun007.github.io/chat-11-neon-talk-cards/</a></td>
-</tr>
-<tr>
-<td>试跑 t1（pagedjs 0.4.3）</td>
-<td>实测通过</td>
-<td>trials/t1_result.json</td>
-</tr>
-<tr>
-<td>试跑 t2（pdf-lib + @pdf-lib/fontkit）</td>
-<td>实测通过</td>
-<td>trials/t2_result.json</td>
-</tr>
-<tr>
-<td>试跑 t3（cards.py）</td>
-<td>实测受限</td>
-<td>trials/t3_result.json</td>
-</tr>
-<tr>
-<td>试跑 t4（jsPDF 4.2.1）</td>
-<td>实测受限</td>
-<td>trials/t4_result.json</td>
-</tr>
-<tr>
-<td>部署</td>
-<td>main 988383b · gh-pages 255f581（Pages 只从 gh-pages 提供，含 .nojekyll）。这是本次更新前的最终提交；更新本行会产生新提交，以仓库最新提交为准</td>
-<td>GitHub 连接器 pushFiles（整批一次提交，未逐文件上传）</td>
-</tr>
-</tbody></table>
-<h3>curl HEAD</h3>
-<pre><code># curl -sI，2026-12-17 16:32 上海时间
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/.nojekyll
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/index.html
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/app.js
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/styles.css
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/report.md
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/README.md
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/LICENSE
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/iterations/ROUND_LOG.md
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/branches.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/hero-ai.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/sketch-ai.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/repos/01.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/samples/verified-repos.json
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/lib/session.js
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/data/cards.js
-</code></pre>
-<h3>说明</h3>
-<ul>
-<li>插图为二进制 JPEG，连接器只能推送文本，所以把压缩后的图以 data URI 包进 media/hero-ai.svg、media/sketch-ai.svg（仍是同一张 AI 生成图）；原图与截图保留在本地 /workspace/chat-sites/11-neon-talk-cards/，没有上传。</li>
-<li>GitHub 读取（仓库核验）走连接器，无法直接套 shell 的 flock，改为同一单元内串行、每次间隔 ≥1.1 秒；推送期间由后台进程持有 /tmp/sidebiz-github.lock 与 /tmp/sidebiz-push.lock，浏览器测试套 /tmp/sidebiz-browser.lock。</li>
-<li>trials/node_modules 未推送；重跑请先 npm i。</li>
-</ul>
+<!-- 04 100 张卡 -->
+<section class="section" id="cards">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <h2>五类话题，各 20 张</h2>
+      <p>颜色就是分类，图标帮你在半秒内认出来。每张卡只有一句话：一个话题，加一句怎么开口。</p>
+    </header>
 
+    <div class="cat-gallery">
+      <article class="cat-tile ct-wide" style="--c:var(--c-ice)" data-reveal>
+        <header class="ct-head">
+          <span class="ct-ico"><svg class="ico" aria-hidden="true"><use href="#ico-ice"/></svg></span>
+          <div><h3>陌生人破冰</h3><p>第一次见面，先把话匣子打开。</p></div>
+          <span class="ct-count">20 张</span>
+        </header>
+        <div class="ct-sample">
+          <div class="ct-meta"><span class="card-no">#004</span><span class="depth-ind" aria-label="深度：轻"><i class="on"></i><i></i><i></i><em>轻</em></span><span>3 分钟</span></div>
+          <p class="ct-q">最近一次被陌生人帮了一把，是什么情况？</p>
+          <p class="ct-h">大小都算：指路、让座、递纸巾。</p>
+        </div>
+        <footer class="ct-foot">
+          <div class="ct-bar" aria-hidden="true"><i style="flex:12"></i><i class="m" style="flex:8"></i></div>
+          <span>轻 12 · 中 8 · 深 0</span>
+        </footer>
+      </article>
+
+      <article class="cat-tile ct-wide" style="--c:var(--c-old);--stagger:1" data-reveal>
+        <header class="ct-head">
+          <span class="ct-ico"><svg class="ico" aria-hidden="true"><use href="#ico-old"/></svg></span>
+          <div><h3>老朋友回忆</h3><p>认识很久的人，也值得重新认识一次。</p></div>
+          <span class="ct-count">20 张</span>
+        </header>
+        <div class="ct-sample">
+          <div class="ct-meta"><span class="card-no">#031</span><span class="depth-ind" aria-label="深度：中"><i class="on"></i><i class="on"></i><i></i><em>中</em></span><span>4 分钟</span></div>
+          <p class="ct-q">说一首能让你立刻想起某段日子的歌。</p>
+          <p class="ct-h">不用唱，说说那段日子。</p>
+        </div>
+        <footer class="ct-foot">
+          <div class="ct-bar" aria-hidden="true"><i style="flex:4"></i><i class="m" style="flex:8"></i><i class="d" style="flex:8"></i></div>
+          <span>轻 4 · 中 8 · 深 8</span>
+        </footer>
+      </article>
+
+      <article class="cat-tile" style="--c:var(--c-hobby)" data-reveal>
+        <header class="ct-head">
+          <span class="ct-ico"><svg class="ico" aria-hidden="true"><use href="#ico-hobby"/></svg></span>
+          <div><h3>兴趣探索</h3><p>你最近迷上了什么？</p></div>
+        </header>
+        <div class="ct-sample">
+          <div class="ct-meta"><span class="card-no">#041</span><span class="depth-ind" aria-label="深度：中"><i class="on"></i><i class="on"></i><i></i><em>中</em></span></div>
+          <p class="ct-q">你最近一次因为某件事忘了时间，是在做什么？</p>
+          <p class="ct-h">这件事里最让你着迷的是哪个部分？</p>
+        </div>
+        <footer class="ct-foot">
+          <div class="ct-bar" aria-hidden="true"><i style="flex:9"></i><i class="m" style="flex:11"></i></div>
+          <span>轻 9 · 中 11 · 深 0</span>
+        </footer>
+      </article>
+
+      <article class="cat-tile" style="--c:var(--c-create);--stagger:1" data-reveal>
+        <header class="ct-head">
+          <span class="ct-ico"><svg class="ico" aria-hidden="true"><use href="#ico-create"/></svg></span>
+          <div><h3>共同创作</h3><p>一起做点东西，比聊天更快熟起来。</p></div>
+        </header>
+        <div class="ct-sample">
+          <div class="ct-meta"><span class="card-no">#061</span><span class="depth-ind" aria-label="深度：轻"><i class="on"></i><i></i><i></i><em>轻</em></span></div>
+          <p class="ct-q">一起编一个故事：每人一句，开头是“那天电梯停在了 13 楼”。</p>
+          <p class="ct-h">按座位顺序接龙，每人最多 15 秒。</p>
+        </div>
+        <footer class="ct-foot">
+          <div class="ct-bar" aria-hidden="true"><i style="flex:13"></i><i class="m" style="flex:6"></i><i class="d" style="flex:1"></i></div>
+          <span>轻 13 · 中 6 · 深 1</span>
+        </footer>
+      </article>
+
+      <article class="cat-tile" style="--c:var(--c-team);--stagger:2" data-reveal>
+        <header class="ct-head">
+          <span class="ct-ico"><svg class="ico" aria-hidden="true"><use href="#ico-team"/></svg></span>
+          <div><h3>团队合作</h3><p>聊得开，也要聊得有用。</p></div>
+        </header>
+        <div class="ct-sample">
+          <div class="ct-meta"><span class="card-no">#081</span><span class="depth-ind" aria-label="深度：中"><i class="on"></i><i class="on"></i><i></i><em>中</em></span></div>
+          <p class="ct-q">说一次你觉得团队配合得特别顺的经历。</p>
+          <p class="ct-h">顺在哪里？是人、流程还是运气？</p>
+        </div>
+        <footer class="ct-foot">
+          <div class="ct-bar" aria-hidden="true"><i style="flex:8"></i><i class="m" style="flex:9"></i><i class="d" style="flex:3"></i></div>
+          <span>轻 8 · 中 9 · 深 3</span>
+        </footer>
+      </article>
+    </div>
+    <p class="sec-foot" data-reveal>在 <a href="#tool">抽卡台</a> 里可以按关键词搜索、按人数时长重排，也可以打印整套。</p>
+  </div>
+</section>
+
+<!-- 05 打印 -->
+<section class="section section-print" id="print">
+  <div class="wrap print-grid">
+    <div class="print-copy" data-reveal>
+      <h2>从屏幕，到桌面</h2>
+      <p class="print-lede">线下局直接打印。A4 纸，每页 3 × 3 共 9 张，100 张卡正好 12 页。每张卡都带着分类、深度、引导问题和那句“可以跳过，不用解释”。</p>
+      <ul class="print-specs">
+        <li><b>3 × 3</b><span>每页 9 张，裁开即用</span></li>
+        <li><b>12 页</b><span>整套 100 张</span></li>
+        <li><b>本局</b><span>只打印这次抽到的卡单</span></li>
+      </ul>
+      <div class="print-actions">
+        <button type="button" class="btn btn-primary" data-print="all"><svg class="ico" aria-hidden="true"><use href="#ico-print"/></svg>打印全部 100 张</button>
+        <button type="button" class="btn btn-secondary" data-print="session">打印本局卡单</button>
+      </div>
+      <p class="print-note">打印样式为黑白线条，不费墨；页面其余部分不会出现在纸上。</p>
+    </div>
+
+    <div class="print-visual" data-reveal style="--stagger:1" aria-hidden="true">
+      <div class="sheet-label"><span>A4 · 第 1 / 12 页</span><span>3 × 3 · 每页 9 张</span></div>
+      <div class="sheet">
+        <div class="sheet-card"><div class="sc-top"><span>#001 陌生人破冰</span><span>2 分钟 · 轻</span></div><p>今天来这儿之前，你在做什么？</p><small>说一件具体的小事就行：刚吃完的饭、路上看到的东西。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#002 陌生人破冰</span><span>2 分钟 · 轻</span></div><p>你手机里最近一张照片拍的是什么？</p><small>可以只描述，不用给人看。说说当时为什么想拍。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#003 陌生人破冰</span><span>3 分钟 · 轻</span></div><p>你的名字有没有被叫错或者起外号的经历？</p><small>讲一个叫法，以及你喜不喜欢它。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#004 陌生人破冰</span><span>3 分钟 · 轻</span></div><p>最近一次被陌生人帮了一把，是什么情况？</p><small>大小都算：指路、让座、递纸巾。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#005 陌生人破冰</span><span>2 分钟 · 轻</span></div><p>你在哪种天气里状态最好？</p><small>说说那种天气里你通常会做什么。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#006 陌生人破冰</span><span>3 分钟 · 轻</span></div><p>如果明天突然多出一个小时，你会拿来干嘛？</p><small>先说第一反应，再说一个“其实更想做的”。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#007 陌生人破冰</span><span>2 分钟 · 轻</span></div><p>你最常点的一道外卖是什么？</p><small>说说为什么吃不腻，或者哪天终于吃腻了。</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#008 陌生人破冰</span><span>3 分钟 · 中</span></div><p>有没有一个你一直想去、但还没去成的地方？</p><small>可以很近，比如楼下新开的店。卡住你的是什么？</small><footer>可以跳过，不用解释</footer></div>
+        <div class="sheet-card"><div class="sc-top"><span>#009 陌生人破冰</span><span>3 分钟 · 中</span></div><p>你小时候以为长大后会做什么工作？</p><small>和现在比，差得远吗？</small><footer>可以跳过，不用解释</footer></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 全球参照 -->
+<section class="section" id="references">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <h2>全球参照，和这一页的来历</h2>
+      <p>2026-12-17 核验。看同类产品怎么定义“聊天”，看开源项目有哪些可拆的部件，也看设计规范怎么落到这一页。</p>
+    </header>
+
+    <div class="ref-block" data-reveal>
+      <div class="ref-head"><h3>话题卡，在全球被做成什么</h3><span class="b-meta">4 个参照 · 官网可查</span></div>
+      <div class="prod-grid">
+        <a class="prod-card" href="https://www.werenotreallystrangers.com/" target="_blank" rel="noopener">
+          <span class="prod-mono" style="--c:var(--c-create)">W</span>
+          <h4>We're Not Really Strangers</h4>
+          <p class="prod-by">Koreen Odiney · 2018</p>
+          <p>150 张卡分三级：Perception → Connection → Reflection，用极简红白做出最强的辨识度。</p>
+          <p class="prod-take"><b>借鉴</b> 深度分级 + 一套颜色只做一件事。</p>
+        </a>
+        <a class="prod-card" href="https://www.tabletopics.com/" target="_blank" rel="noopener">
+          <span class="prod-mono" style="--c:var(--c-ice)">T</span>
+          <h4>TableTopics</h4>
+          <p class="prod-by">TableTopics · 2002 起</p>
+          <p>135 张问题卡装在透明亚克力方盒里，放在茶几上本身就是一件装饰。</p>
+          <p class="prod-take"><b>借鉴</b> 卡不只是内容，包装和桌面上的样子也是产品。</p>
+        </a>
+        <a class="prod-card" href="https://www.theskindeep.com/" target="_blank" rel="noopener">
+          <span class="prod-mono" style="--c:var(--c-old)">{T}</span>
+          <h4>{THE AND}</h4>
+          <p class="prod-by">The Skin Deep · 纪录片延伸</p>
+          <p>199 张卡，没有规则和计时，靠真实提问和克制的设计把对话变成仪式。</p>
+          <p class="prod-take"><b>借鉴</b> 问题要真，界面要退后，让卡说话。</p>
+        </a>
+        <a class="prod-card" href="https://www.estherperel.com/where-should-we-begin-a-game-of-stories" target="_blank" rel="noopener">
+          <span class="prod-mono" style="--c:var(--c-team)">E</span>
+          <h4>Where Should We Begin?</h4>
+          <p class="prod-by">Esther Perel · 2017 起</p>
+          <p>把提问做成讲故事的游戏：约 200 张故事卡加提示骰子，而不是一份问卷。</p>
+          <p class="prod-take"><b>借鉴</b> 用“共同创作”和玩法降低被审视感。</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="ref-split">
+      <div class="ref-block" data-reveal>
+        <div class="ref-head"><h3>GitHub 上能拆的部件</h3><span class="b-meta">GitHub API · 2026-12-17</span></div>
+        <ul class="repo-list">
+          <li>
+            <a href="https://github.com/chiuki/friendspell" target="_blank" rel="noopener">chiuki/friendspell</a>
+            <span class="repo-meta">★ 410 · Apache-2.0</span>
+            <p>附近的人随机配对破冰；早期就验证了“无主机也能开局”。</p>
+          </li>
+          <li>
+            <a href="https://github.com/emarco177/IceBreaker" target="_blank" rel="noopener">emarco177/IceBreaker</a>
+            <span class="repo-meta">★ 236 · Apache-2.0</span>
+            <p>Flask 应用，用 AI 生成个性化开场问题；反过来提醒我们：问题要可控、可审。</p>
+          </li>
+          <li>
+            <a href="https://github.com/joelparkerhenderson/icebreaker-questions" target="_blank" rel="noopener">joelparkerhenderson/icebreaker-questions</a>
+            <span class="repo-meta">★ 25 · 无许可证</span>
+            <p>按人群和场合分类的问题清单，适合当选题库对照。</p>
+          </li>
+          <li>
+            <a href="https://github.com/ParabolInc/icebreakers" target="_blank" rel="noopener">ParabolInc/icebreakers</a>
+            <span class="repo-meta">★ 14 · MIT</span>
+            <p>会议破冰题库与抽取界面，按会议场景挑选问题。</p>
+          </li>
+          <li>
+            <a href="https://github.com/Openscapes/powerful-questions-card-deck" target="_blank" rel="noopener">Openscapes/powerful-questions-card-deck</a>
+            <span class="repo-meta">★ 6 · CC-BY-4.0</span>
+            <p>可打印的双面问题卡 PDF；我们确认了“一卡一页、裁开即用”的纸质方向。</p>
+          </li>
+          <li>
+            <a href="https://github.com/chasemp/fodder" target="_blank" rel="noopener">chasemp/fodder</a>
+            <span class="repo-meta">★ 1 · AGPL-3.0</span>
+            <p>零构建的对话卡 PWA：标签筛选、随机抽卡、滑动翻页。</p>
+          </li>
+          <li>
+            <a href="https://github.com/remarkablegames/icebreaker" target="_blank" rel="noopener">remarkablegames/icebreaker</a>
+            <span class="repo-meta">★ 0 · MIT</span>
+            <p>Preact + Vite 的小型破冰应用，结构轻，适合参考纯前端交付。</p>
+          </li>
+        </ul>
+        <p class="ref-note">没有找到“中文 + 可直接用于线下局 + 带打印”的活跃开源项目；所以本站自己写卡、写编排引擎，只拆可复用的机制。初版对 14 个仓库的逐项核验见 <a href="archive.html#p03">档案 03</a>。</p>
+      </div>
+
+      <div class="ref-block" data-reveal style="--stagger:1">
+        <div class="ref-head"><h3>设计规范 → 这一页的落地</h3><span class="b-meta">GitHub 高星规范 / 组件库</span></div>
+        <ul class="spec-list">
+          <li><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a><span>★ 141,853 · Apple DESIGN.md</span></li>
+          <li><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn-ui/ui</a><span>★ 130,869 · 可访问组件默认值</span></li>
+          <li><a href="https://github.com/motiondivision/motion" target="_blank" rel="noopener">motiondivision/motion</a><span>★ 36,836 · 缓动与弹簧</span></li>
+          <li><a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">alexpate/awesome-design-systems</a><span>★ 26,578 · 设计系统索引</span></li>
+          <li><a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">radix-ui/primitives</a><span>★ 19,828 · 焦点与键盘可达</span></li>
+          <li><a href="https://github.com/primer/css" target="_blank" rel="noopener">primer/css</a><span>★ 13,065 · GitHub Primer</span></li>
+        </ul>
+        <ul class="impl-list">
+          <li><b>色彩</b><span>纯黑舞台 <code>#000</code>，一个交互蓝 <code>#2997ff</code>，五个分类色只做语义编码，不用装饰渐变。</span></li>
+          <li><b>字体</b><span>SF Pro / 苹方优先，正文 17px / 1.47，大标题收紧字距，数字等宽。</span></li>
+          <li><b>布局</b><span>发丝线分隔、留白分组、bento 网格；没有卡片套卡片，也不堆胶囊徽章。</span></li>
+          <li><b>动效</b><span>120–420ms，<code>cubic-bezier(.16,1,.3,1)</code>，只动 <code>transform</code> 与 <code>opacity</code>；有任务意义的才动。</span></li>
+          <li><b>可达</b><span>2px 焦点环、<code>aria-live</code>、键盘可翻卡计时，<code>prefers-reduced-motion</code> 整套降级。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 档案 -->
+<section class="section section-archive" id="archive">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <h2>完整设计档案</h2>
+      <p>首页只放用得上的。十项设计过程——需求怎么重写、仓库怎么核验、20 个风险怎么排——都留在档案里。</p>
+    </header>
+
+    <div class="archive-grid" data-reveal>
+      <ol class="arc-index">
+        <li><a href="archive.html#p01"><span>01</span><b>需求重写</b><em>专家 4 问与五条可验收需求</em></a></li>
+        <li><a href="archive.html#p02"><span>02</span><b>年薪分层 × AI 思维</b><em>四个层级的用法对照（推断）</em></a></li>
+        <li><a href="archive.html#p03"><span>03</span><b>GitHub 仓库核验</b><em>14 个仓库评分与 4 个试跑</em></a></li>
+        <li><a href="archive.html#p04"><span>04</span><b>第一性原理</b><em>为什么冷场，以及最小好卡</em></a></li>
+        <li><a href="archive.html#p05"><span>05</span><b>建站说明</b><em>主持说明、时间控制、100 张卡全表</em></a></li>
+        <li><a href="archive.html#p06"><span>06</span><b>100× 分析</b><em>从 100 到 10,000 张卡的失效点</em></a></li>
+        <li><a href="archive.html#p07"><span>07</span><b>20 个风险</b><em>时间、隐私、职场误用与对策</em></a></li>
+        <li><a href="archive.html#p08"><span>08</span><b>心智模型</b><em>20 个模型加两个补充</em></a></li>
+        <li><a href="archive.html#p09"><span>09</span><b>五轮去 AI 味</b><em>图文不符、占位词等修正记录</em></a></li>
+        <li><a href="archive.html#p10"><span>10</span><b>验证</b><em>单测、交互测试与部署记录</em></a></li>
+      </ol>
+      <aside class="arc-cta">
+        <p class="arc-cta-title">约 3.6 万字 · 原文保留</p>
+        <p>初版报告一字未删；站点于 2026-12-17 重构为 Keynote 风格，卡片数据与编排引擎未变。</p>
+        <a class="btn btn-primary" href="archive.html">打开完整档案 <svg class="ico" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        <ul class="arc-links">
+          <li><a href="report.md">report.md</a></li>
+          <li><a href="DESIGN.md">DESIGN.md</a></li>
+          <li><a href="verify.md">verify.md</a></li>
+          <li><a href="https://github.com/wulinjun007/chat-11-neon-talk-cards" target="_blank" rel="noopener">GitHub 仓库</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div id="verify" class="verify-strip" data-reveal>
+      <div class="verify-head"><h3>可复核</h3><span>命令都能重跑，细节见 <a href="verify.md">verify.md</a></span></div>
+      <div class="verify-grid">
+        <div class="v-tile"><b>25 / 25</b><span>引擎单测</span></div>
+        <div class="v-tile"><b>42 / 42</b><span>交互测试</span></div>
+        <div class="v-tile"><b>15 / 15</b><span>线上资源 HTTP 200</span></div>
+        <div class="v-tile"><b>0</b><span>控制台错误</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
-<footer class="wrap foot">
-  <p>卡片原创，CC BY 4.0；代码 MIT。图片标“AI 生成”的均为示意。更新于 2026-12-17 16:38 上海时间。</p>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div><b>今晚聊什么</b><p>100 张原创社交话题卡 · 抽卡台 · 主持稿 · A4 打印</p></div>
+    </div>
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="#tool">抽卡台</a>
+      <a href="#cards">100 张卡</a>
+      <a href="#print">打印</a>
+      <a href="#references">参照</a>
+      <a href="#archive">档案</a>
+      <a href="https://github.com/wulinjun007/chat-11-neon-talk-cards" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="foot-legal">
+      <p>卡片原创，CC BY 4.0；代码 MIT。页面图形全部由 HTML / CSS / SVG 现场绘制。</p>
+      <p>更新于 2026-12-17 · <a href="#top">回到顶部 ↑</a></p>
+    </div>
+  </div>
 </footer>
+
 <div id="printArea" aria-hidden="true"></div>
 <script src="data/cards.js"></script>
 <script src="lib/session.js"></script>

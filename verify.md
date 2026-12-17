@@ -1,40 +1,41 @@
-更新于 2026-12-17 16:38 上海时间。本节只放验证结果，命令都可复制重跑。
+更新于 2026-12-17（v2 重构后）。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
-| 引擎单测 | 25 / 25 通过 | node tests/*.test.cjs → tests/unit_result.json |
-| 交互测试（本地） | 28 / 28 通过 | node tests/ui.cjs http://localhost:PORT/ → tests/ui_result.json |
-| 交互测试（线上） | 28 / 28 通过 | node tests/ui.cjs https://wulinjun007.github.io/chat-11-neon-talk-cards/ |
-| 试跑 t1（pagedjs 0.4.3） | 实测通过 | trials/t1_result.json |
-| 试跑 t2（pdf-lib + @pdf-lib/fontkit） | 实测通过 | trials/t2_result.json |
-| 试跑 t3（cards.py） | 实测受限 | trials/t3_result.json |
-| 试跑 t4（jsPDF 4.2.1） | 实测受限 | trials/t4_result.json |
-| 部署 | main 988383b · gh-pages 255f581（Pages 只从 gh-pages 提供，含 .nojekyll）。这是本次更新前的最终提交；更新本行会产生新提交，以仓库最新提交为准 | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 引擎单测 | 25 / 25 通过 | `node tests/session.test.cjs` → `tests/unit_result.json` |
+| 交互测试（本地） | 42 / 42 通过 | `NODE_PATH=$(npm root -g) node tests/ui.cjs http://127.0.0.1:PORT/` → `tests/ui_result.json` |
+| 交互测试（线上） | 42 / 42 通过 | `NODE_PATH=$(npm root -g) node tests/ui.cjs https://wulinjun007.github.io/chat-11-neon-talk-cards/` → `tests/ui_result_live.json` |
+| 打印输出 | 12 页 A4 | 点击「打印全部 100 张」后 `page.pdf()`，共 12 页（3×3 每页 9 张） |
+| 减少动态效果 | 0 个隐藏元素 | `prefers-reduced-motion: reduce` 下所有 `[data-reveal]` 计算透明度为 1 |
+| 移动端 390px | 无横向滚动 | `document.documentElement.scrollWidth === 390`，无脚本错误 |
+| 控制台错误 | 0 | 交互测试监听 `pageerror` 与 `console.error` |
+| 档案页 | HTTP 200，10 个章节锚点 | `archive.html` 的 `h2#p01–#p10` 均可跳转 |
+| 部署 | 见下方 curl HEAD 与仓库最新提交 | `main` 与 `gh-pages` 指向同一提交（Pages 从 `gh-pages` 提供，含 `.nojekyll`） |
 
 ### curl HEAD
 
 ```
-# curl -sI，2026-12-17 16:32 上海时间
+# 2026-12-17 部署后复查
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/.nojekyll
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/index.html
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/app.js
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/styles.css
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/report.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/app.js
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/archive.html
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/archive.css
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/data/cards.js
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/lib/session.js
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/branches.svg
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/DESIGN.md
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/README.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/report.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/verify.md
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/LICENSE
 200 https://wulinjun007.github.io/chat-11-neon-talk-cards/iterations/ROUND_LOG.md
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/branches.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/hero-ai.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/sketch-ai.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/repos/01.svg
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/samples/verified-repos.json
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/lib/session.js
-200 https://wulinjun007.github.io/chat-11-neon-talk-cards/data/cards.js
 ```
 
 ### 说明
 
-- 插图为二进制 JPEG，连接器只能推送文本，所以把压缩后的图以 data URI 包进 media/hero-ai.svg、media/sketch-ai.svg（仍是同一张 AI 生成图）；原图与截图保留在本地 /workspace/chat-sites/11-neon-talk-cards/，没有上传。
-- GitHub 读取（仓库核验）走连接器，无法直接套 shell 的 flock，改为同一单元内串行、每次间隔 ≥1.1 秒；推送期间由后台进程持有 /tmp/sidebiz-github.lock 与 /tmp/sidebiz-push.lock，浏览器测试套 /tmp/sidebiz-browser.lock。
-- trials/node_modules 未推送；重跑请先 npm i。
+- v2 重构只改界面与包装：卡片数据（100 张）、编排引擎 `lib/session.js`、打印数据结构（`.pc`）与 `window.__talk` 测试接口保持兼容。
+- 删除了 v1 的两张 AI 生成插图与 14 张仓库评分 SVG；页面不再引用任何 AI 生成图片。
+- 初版十项设计报告与试跑记录仍在 `archive.html`、`report.md`、`trials/`、`iterations/` 中；其中提到的旧截图与旧插图为历史记录。
+- 测试环境：本机 Playwright Chromium（headless）；交互测试含 3 个打印触发、搜索、跳过补位、计时状态、减少动态与 390px 视口检查。
