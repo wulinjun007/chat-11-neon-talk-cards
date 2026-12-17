@@ -1,6 +1,8 @@
 {
- "main": "e776d16",
- "pages": "e776d16",
+ "main": "988383b",
+ "pages": "255f581",
  "note": "首次整批提交；gh-pages 由 main 建分支。本文件随后一次整批提交更新到两个分支",
- "url": "https://wulinjun007.github.io/chat-11-neon-talk-cards/"
+ "url": "https://wulinjun007.github.io/chat-11-neon-talk-cards/",
+ "first": "e776d16",
+ "shown": "这是本次更新前的最终提交；更新本行会产生新提交，以仓库最新提交为准"
 }

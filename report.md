@@ -349,7 +349,7 @@ jsPDF 的受限可以这样解决（未实测）：换一个 TrueType 轮廓的�
 <a id="verify"></a>
 ## 10 验证（#verify）
 
-更新于 2026-12-17 16:33 上海时间。本节只放验证结果，命令都可复制重跑。
+更新于 2026-12-17 16:38 上海时间。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
@@ -360,7 +360,7 @@ jsPDF 的受限可以这样解决（未实测）：换一个 TrueType 轮廓的�
 | 试跑 t2（pdf-lib + @pdf-lib/fontkit） | 实测通过 | trials/t2_result.json |
 | 试跑 t3（cards.py） | 实测受限 | trials/t3_result.json |
 | 试跑 t4（jsPDF 4.2.1） | 实测受限 | trials/t4_result.json |
-| 部署 | main e776d16 · gh-pages e776d16（Pages 只从 gh-pages 提供，含 .nojekyll） | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 部署 | main 988383b · gh-pages 255f581（Pages 只从 gh-pages 提供，含 .nojekyll）。这是本次更新前的最终提交；更新本行会产生新提交，以仓库最新提交为准 | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
 
 ### curl HEAD
 
