@@ -349,23 +349,39 @@ jsPDF 的受限可以这样解决（未实测）：换一个 TrueType 轮廓的�
 <a id="verify"></a>
 ## 10 验证（#verify）
 
-更新于 2026-12-17 15:26 上海时间。本节只放验证结果，命令都可复制重跑。
+更新于 2026-12-17 16:33 上海时间。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
 | 引擎单测 | 25 / 25 通过 | node tests/*.test.cjs → tests/unit_result.json |
 | 交互测试（本地） | 28 / 28 通过 | node tests/ui.cjs http://localhost:PORT/ → tests/ui_result.json |
-| 交互测试（线上） | 部署后补 | node tests/ui.cjs https://wulinjun007.github.io/chat-11-neon-talk-cards/ |
+| 交互测试（线上） | 28 / 28 通过 | node tests/ui.cjs https://wulinjun007.github.io/chat-11-neon-talk-cards/ |
 | 试跑 t1（pagedjs 0.4.3） | 实测通过 | trials/t1_result.json |
 | 试跑 t2（pdf-lib + @pdf-lib/fontkit） | 实测通过 | trials/t2_result.json |
 | 试跑 t3（cards.py） | 实测受限 | trials/t3_result.json |
 | 试跑 t4（jsPDF 4.2.1） | 实测受限 | trials/t4_result.json |
-| 部署 | 部署后补 | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 部署 | main e776d16 · gh-pages e776d16（Pages 只从 gh-pages 提供，含 .nojekyll） | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
 
 ### curl HEAD
 
 ```
-（部署后补）
+# curl -sI，2026-12-17 16:32 上海时间
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/.nojekyll
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/index.html
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/app.js
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/styles.css
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/report.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/README.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/LICENSE
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/iterations/ROUND_LOG.md
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/branches.svg
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/hero-ai.svg
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/sketch-ai.svg
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/media/repos/01.svg
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/samples/verified-repos.json
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/lib/session.js
+200 https://wulinjun007.github.io/chat-11-neon-talk-cards/data/cards.js
 ```
 
 ### 说明
