@@ -10,7 +10,7 @@
 | 移动端 390px | 无横向滚动 | `document.documentElement.scrollWidth === 390`，无脚本错误 |
 | 控制台错误 | 0 | 交互测试监听 `pageerror` 与 `console.error` |
 | 档案页 | HTTP 200，10 个章节锚点 | `archive.html` 的 `h2#p01–#p10` 均可跳转 |
-| 部署 | 见下方 curl HEAD 与仓库最新提交 | `main` 与 `gh-pages` 指向同一提交（Pages 从 `gh-pages` 提供，含 `.nojekyll`） |
+| 部署 | v2 首次部署 `d97fb00`（随后仅更新文档，以仓库最新提交为准） | `main` 与 `gh-pages` 指向同一提交（Pages 从 `gh-pages` 提供，含 `.nojekyll`），Pages 状态 `built` |
 
 ### curl HEAD
 

@@ -15,4 +15,5 @@
 - [x] 交互与动效：仅 transform/opacity、340ms 换卡、IntersectionObserver 揭示、reduced-motion 分层降级、focus-visible、aria-live
 - [x] 初版报告迁移 `archive.html`（浅色阅读页），新增 `DESIGN.md`
 - [x] 测试：引擎 25/25、交互 42/42（本地）、打印 PDF 12 页、390px 无横向滚动
-- [ ] 推送 main + gh-pages 并线上复核
+- [x] 推送 main + gh-pages d97fb00（2026-12-17），Pages built，标题更新为「今晚聊什么 — 100 张原创社交话题卡」
+- [x] 线上复核：交互测试 42/42（tests/ui_result_live.json）、15 项资源 curl HEAD 全部 200；verify.md 定稿提交紧随本次部署
